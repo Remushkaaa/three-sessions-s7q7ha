@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Три сессии роя · отчёт 01–02.12.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a0f2e;--soft:#7a4a6c;--card:rgba(255,255,255,.72);--line:rgba(160,40,110,.16);--hot:#e6338a;--hot2:#ff7ab6;--lav:#b06cff;--gold:#ffcf5a;--ok:#0f8a54;--mid:#a86a00;--no:#c0183a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:16px;min-height:100vh;
+background:linear-gradient(135deg,#ffe3f1,#ffc2df,#f3d1ff,#ffd9ec,#ffe3f1);background-size:400% 400%;animation:bg 22s ease infinite;overflow-x:hidden}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;pointer-events:none;animation:float 18s ease-in-out infinite}
+.b1{width:380px;height:380px;background:#ff8cc6;top:-80px;left:-90px}
+.b2{width:320px;height:320px;background:#c59bff;bottom:-60px;right:-70px;animation-delay:-6s}
+.b3{width:260px;height:260px;background:#ffd36e;top:40%;left:60%;opacity:.35;animation-delay:-11s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
+.spark{position:fixed;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.9);z-index:0;pointer-events:none;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:1}90%{opacity:.9}100%{transform:translateY(-105vh) translateX(40px);opacity:0}}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:34px 18px 80px}
+header.hero{text-align:center;padding:26px 10px 8px}
+.kicker{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--hot);background:rgba(255,255,255,.65);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+h1{font-size:clamp(30px,5.4vw,56px);line-height:1.1;margin:18px 0 10px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--hot),var(--lav),var(--hot2),var(--hot));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.lead{max-width:760px;margin:0 auto;color:var(--soft);font-size:18px}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:24px 26px;margin:18px 0;box-shadow:0 10px 40px rgba(170,40,120,.12)}
+h2{font-size:clamp(24px,3.4vw,34px);margin:6px 0 6px;line-height:1.2}
+h3{font-size:20px;margin:22px 0 8px;color:var(--hot)}
+h4{font-size:16px;margin:16px 0 6px}
+p{margin:8px 0}
+a{color:var(--hot);text-decoration:none;border-bottom:1px dashed rgba(230,51,138,.4)}
+a:hover{border-bottom-style:solid}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
+.fig{background:var(--card);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);border-radius:22px;padding:18px 18px 16px;box-shadow:0 8px 30px rgba(170,40,120,.10)}
+.fig b{display:block;font-size:32px;line-height:1.1;font-weight:800}
+.fig span{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+.fig.main{background:linear-gradient(135deg,var(--hot),var(--lav));color:#fff;border:none}
+.fig.main span{color:rgba(255,255,255,.9)}
+.tabs{position:sticky;top:10px;z-index:5;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:26px auto 6px;padding:8px;background:rgba(255,255,255,.6);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);border-radius:999px;width:fit-content;max-width:100%;box-shadow:0 8px 30px rgba(170,40,120,.12)}
+.tab{font:inherit;font-weight:700;font-size:15px;border:none;cursor:pointer;padding:10px 18px;border-radius:999px;background:transparent;color:var(--ink);transition:.2s}
+.tab:hover{background:rgba(230,51,138,.1)}
+.tab.on{background:linear-gradient(135deg,var(--hot),var(--lav));color:#fff;box-shadow:0 6px 18px rgba(230,51,138,.35)}
+.pane{display:none;animation:fade .45s ease}
+.pane.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.toc a{border:1px solid var(--line);background:rgba(255,255,255,.7);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink)}
+.toc a:hover{background:#fff;color:var(--hot)}
+.big{font-size:19px;font-weight:600}
+.steps{counter-reset:s;display:grid;gap:12px;margin:14px 0}
+.step{counter-increment:s;position:relative;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:18px;padding:14px 16px 14px 58px}
+.step:before{content:counter(s);position:absolute;left:14px;top:13px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--hot),var(--lav))}
+.step b{display:block}
+.step small{color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.mini{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.mini h4{margin-top:0}
+.tbl{overflow-x:auto;margin:12px 0;border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:rgba(255,255,255,.6)}
+th{text-align:left;font-weight:800;padding:10px 10px;border-bottom:2px solid var(--hot);white-space:nowrap;background:rgba(255,255,255,.75)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:rgba(255,255,255,.6)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:rgba(15,138,84,.13);color:var(--ok)}
+.tag.mid{background:rgba(168,106,0,.13);color:var(--mid)}
+.tag.no{background:rgba(192,24,58,.12);color:var(--no)}
+.tag.lav{background:rgba(176,108,255,.15);color:#7a35d6}
+.bars{display:grid;gap:9px;margin:14px 0}
+.bar{display:grid;grid-template-columns:120px 1fr 64px;align-items:center;gap:10px;font-size:14px}
+.bar .t{height:16px;border-radius:999px;background:rgba(255,255,255,.7);overflow:hidden;border:1px solid var(--line)}
+.bar .f{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--hot2),var(--hot),var(--lav));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar .f.alt{background:linear-gradient(90deg,#ffd98a,var(--gold),#ff9f6b)}
+.bar .v{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.bar .l{color:var(--soft);font-weight:600}
+details{background:rgba(255,255,255,.62);border:1px solid var(--line);border-radius:18px;padding:4px 16px;margin:12px 0}
+details[open]{background:rgba(255,255,255,.78);padding-bottom:12px}
+summary{cursor:pointer;font-weight:700;padding:10px 0;list-style:none;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"✦";color:var(--hot);margin-right:10px;display:inline-block;transition:transform .3s}
+details[open] summary:before{transform:rotate(90deg)}
+summary small{color:var(--soft);font-weight:500}
+.note{border-left:4px solid var(--hot);background:rgba(255,255,255,.7);border-radius:0 16px 16px 0;padding:12px 16px;margin:14px 0}
+.note.gold{border-color:var(--gold)}
+.note.ok{border-color:var(--ok)}
+.note.no{border-color:var(--no)}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(230,51,138,.12);color:var(--hot);margin-left:6px;vertical-align:middle}
+.pill.new{background:var(--gold);color:#5a3a00;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,207,90,.7)}50%{box-shadow:0 0 0 8px rgba(255,207,90,0)}}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+code{font-family:Consolas,monospace;font-size:.88em;background:rgba(176,108,255,.12);padding:1px 6px;border-radius:6px}
+pre{background:#2b0d22;color:#ffe3f1;border-radius:16px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.5}
+pre code{background:none;padding:0;color:inherit}
+.src{font-size:13.5px;columns:2 300px}
+.src li{break-inside:avoid}
+.legend{font-size:13px;color:var(--soft)}
+footer{text-align:center;color:var(--soft);font-size:14px;margin-top:40px}
+.done{display:flex;gap:12px;align-items:flex-start}
+.done .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--ok)}
+.done .ic.w{background:var(--mid)}
+@media (max-width:620px){.card{padding:18px 16px}.bar{grid-template-columns:78px 1fr 50px}.tab{padding:9px 12px;font-size:14px}.lead{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div id="sparks"></div>
+
+<div class="wrap">
+<header class="hero">
+  <span class="kicker">✦ отчёт роя · 01–02 декабря 2026 ✦</span>
+  <h1>Три сессии: <em>Fairix, X и новости ИИ</em></h1>
+  <p class="lead">Что мы разобрали, что узнали и что предлагаем делать дальше. Сверху каждого раздела простыми словами, а цифры, файлы и технические подробности спрятаны в раскрывающиеся блоки ✦.</p>
+</header>
+
+<div class="figs">
+  <div class="fig main"><b>3</b><span>сессии ресерча за один день, все результаты сохранены в GitHub</span></div>
+  <div class="fig"><b>16 → 175</b><span>подписчиков в X за 9 дней (23.11 → 01.12)</span></div>
+  <div class="fig"><b>30</b><span>репозиториев проверено для роя, в дело идут 10</span></div>
+  <div class="fig"><b>≈3–4 млн</b><span>токенов в сутки можно сберечь на сторожах и расписании</span></div>
+  <div class="fig"><b>6 из 20</b><span>«агентов» роя на деле нужны как агенты, остальное скиллы и скрипты</span></div>
+  <div class="fig"><b>0</b><span>заражённых пакетов нашли у нас при проверке 01.12</span></div>
+</div>
+
+<div class="card">
+  <h2>Коротко обо всём</h2>
+  <div class="grid2">
+    <div class="mini"><h4>🧚 Fairix</h4>Рою нужна дисциплина, а не новый фреймворк. Главные рычаги: кэш и пакетные запросы, скиллы вместо «агентов-персонажей», простая память на файлах и защита от заражённых пакетов. Срочные пункты по безопасности уже сделаны.</div>
+    <div class="mini"><h4>🐦 X</h4>Подписчиков приносят ответы и подписки, а не посты. Узкое место: лимит 50 ответов в день кончается ночью. Текстовые «i wish» не работают, фото и видео работают. Ближайшие деньги лежат в личке X.</div>
+    <div class="mini"><h4>📰 Новости ИИ</h4>Вышла Fable 5.2 (дешевле), в Claude Code появились Code Mode и 30-дневные задачи. Anthropic выложила цифры про память агентов. Ночью собрано 8 черновиков улучшений, живое не тронуто.</div>
+  </div>
+</div>
+
+<nav class="tabs" role="tablist">
+  <button class="tab on" data-t="fairix">🧚 Fairix</button>
+  <button class="tab" data-t="x">🐦 Тактика X</button>
+  <button class="tab" data-t="news">📰 Новости ИИ</button>
+</nav>
+
+<!-- ======================= FAIRIX ======================= -->
+<section class="pane on" id="fairix">
+<div class="card">
+  <span class="kicker">Сессия 1 · разбор и улучшение Fairix</span>
+  <h2>Рою Fairix нужна дисциплина, а не новый фреймворк</h2>
+  <p class="big">Fairix уже устроен лучше большинства модных фреймворков: у него есть роли, доска задач, почта между агентами, журнал и git. Расти ему стоит не числом агентов, а тремя вещами: <b>дешёвым повторным контекстом</b>, <b>чёткими «контрактами» на задачи</b> и <b>видимостью расходов</b>.</p>
+  <div class="toc">
+    <a href="#f-done">Что уже сделано</a><a href="#f-find">15 открытий</a><a href="#f-models">Модели и цены</a><a href="#f-arch">Архитектура</a><a href="#f-agents">20 агентов</a><a href="#f-mem">Память</a><a href="#f-sec">Безопасность</a><a href="#f-top">Топ-30</a><a href="#f-road">План</a><a href="#f-stack">Стек</a><a href="#f-more">Подробности</a>
+  </div>
+</div>
+
+<div class="card" id="f-done">
+  <h3>Что уже сделано 01.12 <span class="pill new">готово</span></h3>
+  <div class="steps">
+    <div class="step"><div class="done"><div><b>Проверили все пакеты на заражение — чисто</b><small>Ни одной из взломанных версий (LiteLLM, axios 1.14.1/0.30.4, postmark-mcp, mcp-doctor) у нас нет. Kapture закреплён на версии 2.6.1 вместо «последней», снят снимок всех версий пакетов для сверки.</small></div></div></div>
+    <div class="step"><b>Проверили все скиллы, плагины и хуки своей проверкой — чисто</b><small>3 105 файлов: скрытые символы, «игнорируй инструкции», скачать-и-запустить, base64, утечки. Сторонний сканер Snyk не ставили: он требует аккаунт и отправляет описания скиллов на свой сервер.</small></div>
+    <div class="step"><b>Сторож Моста больше не будит модель</b><small>Было: сессия на Opus, около 150 тыс. токенов за запуск, 6 раз в сутки. Стало: задача Windows раз в 4 часа без модели.</small></div>
+    <div class="step"><b>Потолок субагентов: не больше 5 на задачу</b><small>Рой ест примерно в 4 раза больше токенов, а в чужой истории одна задача породила 708 агентов. Правило записано для всех моделей.</small></div>
+    <div class="step"><b>Кэш и пакетные запросы — отложено, пока не нужно</b><small>Платных вызовов API в наших скриптах сейчас нет: диспетчер ходит к бесплатным моделям, Claude Code кэширует сам. Вернёмся, когда появится свой платный вызов.</small></div>
+  </div>
+</div>
+
+<div class="card" id="f-find">
+  <h3>15 главных открытий</h3>
+  <p>Самое важное — первые пять. Остальные помогают решать, что брать и чего бояться.</p>
+  <div class="steps">
+    <div class="step"><b>Кэш у Anthropic стал ещё дешевле</b><small>Чтение из кэша: 0,05× цены на Opus и Sonnet 5.5, 0,025× на Fable 5.2 ($0,20 за млн при цене входа $8). Включается одним полем <code>cache_control</code>. Для роя, где каждый запуск тащит УСТАВ и РЕЕСТР, это главный рычаг.</small></div>
+    <div class="step"><b>Пакетные запросы (Batch) дают ещё −50 % и складываются с кэшем</b><small>Opus 5.5 в Batch — $2/$10, Haiku 5.5 — $0,05/$0,25. Всё ночное и несрочное — туда.</small></div>
+    <div class="step"><b>Новый токенизатор считает примерно на 30 % больше токенов</b><small>Наши замеры расхода (рентген, бенчмарк-час) теперь занижают цифры — их нужно перекалибровать.</small></div>
+    <div class="step"><b>Вместо «бюджета размышлений» — параметр effort</b><small>У Fable 5.2 по умолчанию high, у Opus 5.5 — medium. Выбор теперь двумерный: модель × усилие.</small></div>
+    <div class="step"><b>Скиллы (Agent Skills) — стабильный открытый формат</b><small>Метаданные ~100 токенов видны всегда, тело (&lt;5K) — при срабатывании, скрипты — по требованию, и в контекст попадает только их вывод. Наш РЕЕСТР инструментов ложится в этот формат сам собой. Codex тоже понимает скиллы.</small></div>
+    <div class="step"><b>Задачи по расписанию и /loop живут до 30 дней (было 7)</b><small>Старые задачи по-прежнему истекают через 7 дней — их надо пересоздать. Появились скиллы из MCP-серверов и хук <code>PreSkillShellCommand</code>.</small></div>
+    <div class="step"><b>MCP стал «без состояния» (ревизия 2026-07-28)</b><small>Без <code>initialize</code> и сессий, с <code>server/discover</code> и стабильным <code>tools/list</code>, что хорошо для кэша. Свои MCP-серверы писать уже под новую ревизию.</small></div>
+    <div class="step"><b>Протокол A2A для роя на одном ПК избыточен</b><small>150+ организаций, но двум нашим машинам хватает git и SSH.</small></div>
+    <div class="step"><b>Мультиагентность дорогая, но окупается на широких задачах</b><small>≈15× токенов против чата, +90 % качества против одного агента, до −90 % времени. Параллелим только ресерч и проверки, не рутину.</small></div>
+    <div class="step"><b>«Надёжное выполнение» доступно библиотекой</b><small>DBOS 3.7.0 (MIT) — повторы и продолжение после перезагрузки, без отдельного сервера. Работа на Windows с SQLite не подтверждена — нужен пилот.</small></div>
+    <div class="step"><b>Память: простое побеждает сложное</b><small>Факты с обновлением при записи — 0,70–1,00; поиск по эмбеддингам находит актуальное значение лишь в 55 % случаев; агент на одном grep набрал 74 % на тесте LoCoMo. А инъекция в память удаётся в 98 % случаев — нужен «привратник».</small></div>
+    <div class="step"><b>Песочница Claude Code в обычном Windows не работает</b><small>Только в WSL2. MCP и хуки работают вне её, папка <code>~/.ssh</code> по умолчанию читается. Агентов, читающих чужой контент, — в WSL2 или на Arch.</small></div>
+    <div class="step"><b>Угроза №1 — заражённые пакеты</b><small>LiteLLM взломан дважды за год, axios, TanStack, уязвимости mcp-remote (9,6 из 10) и MCP Inspector, вредоносные postmark-mcp и mcp-doctor. Правило «никаких <code>npx …@latest</code>» обязательно.</small></div>
+    <div class="step"><b>Европейский закон об ИИ (Art. 50) не отложен</b><small>Раскрытие ИИ — с 02.08.2026, маркировка контента для старых систем — с 02.12.2026. Любой клиентский ИИ-канал работает как «черновик → отправляет человек» с пометкой ИИ.</small></div>
+    <div class="step"><b>Расходы Claude Code видно встроенной телеметрией</b><small>Метрика <code>claude_code.cost.usage</code> с разбивкой по агентам и скиллам — готовый источник для дашборда без своих парсеров. Переменные OTEL не передаются дочерним процессам.</small></div>
+  </div>
+</div>
+
+<div class="card" id="f-models">
+  <h3>Модели и цены на 01.12.2026</h3>
+  <div class="tbl"><table>
+    <tr><th>Модель</th><th>Вход / выход, $ за млн</th><th>Чтение кэша</th><th>Batch</th><th>Effort по умолч.</th><th>Роль у нас</th></tr>
+    <tr><td><b>Fable 5.2</b></td><td>8 / 40</td><td>0,20 (0,025×)</td><td>не подтв.</td><td>high</td><td>архитектура и сложное</td></tr>
+    <tr><td><b>Opus 5.5</b></td><td>4 / 20</td><td>0,20 (0,05×)</td><td>2 / 10</td><td>medium</td><td>основная рабочая</td></tr>
+    <tr><td><b>Sonnet 5.5</b></td><td>2 / 10</td><td>0,10 (0,05×)</td><td>1 / 5</td><td>—</td><td>код по умолчанию, субагенты</td></tr>
+    <tr><td><b>Haiku 5.5</b></td><td>0,10 / 0,50 (≤100K)</td><td>0,1×</td><td>0,05 / 0,25</td><td>—</td><td>классификация, сводки</td></tr>
+  </table></div>
+  <details><summary>OpenAI, проверка утверждений GPT и платформенные функции <small>· для Алекса</small></summary>
+    <div class="tbl"><table>
+      <tr><th>OpenAI</th><th>Вход / кэш / выход</th><th>Заметка</th></tr>
+      <tr><td>gpt-6.2-astra</td><td>8 / 0,40 / 40</td><td>Batch 4 / 20</td></tr>
+      <tr><td>gpt-6.2-sol</td><td>2 / 0,10 / 10</td><td>17.11.2026</td></tr>
+      <tr><td>gpt-6.1-terra</td><td>1 / 0,05 / 5</td><td>26.10.2026</td></tr>
+      <tr><td>gpt-6-luna</td><td>0,10 / 0,01 / 0,50</td><td>дешёвый класс</td></tr>
+    </table></div>
+    <h4>Проверка утверждений GPT: 5 из 8 верны</h4>
+    <div class="tbl"><table>
+      <tr><th>Утверждение</th><th>Вердикт</th><th>На самом деле</th></tr>
+      <tr><td>Есть GPT-6.2 Astra и Sol</td><td><span class="tag ok">верно</span></td><td>$8/$40 и $2/$10</td></tr>
+      <tr><td>Есть GPT-6.1 Terra</td><td><span class="tag ok">верно</span></td><td>$1/$5, 26.10.2026</td></tr>
+      <tr><td>Контекст 1M появился в GPT-5.5</td><td><span class="tag mid">неточно</span></td><td>впервые в gpt-5.4 (5.03.2026)</td></tr>
+      <tr><td>Скидка за кэш ~60 %</td><td><span class="tag no">опровергнуто</span></td><td>OpenAI 90–95 %, Anthropic 90 / 95 / 97,5 %</td></tr>
+      <tr><td>1M TPM на Build</td><td><span class="tag ok">верно</span></td><td>это тир лимитов</td></tr>
+      <tr><td>Vaults</td><td><span class="tag ok">верно</span></td><td>хранилище секретов Agents API</td></tr>
+      <tr><td>Realtime-Translate / Whisper</td><td><span class="tag ok">верно</span></td><td>$0,034/мин и $0,017/мин</td></tr>
+    </table></div>
+    <h4>Полезное на платформе Anthropic</h4>
+    <ul>
+      <li>Запись в кэш: 1,25× (TTL 5 мин) и 2× (TTL 1 час). Чтение кэша не считается в лимит входных токенов.</li>
+      <li>Files API и Skills API — стабильны с 19.08.2026. Memory tool стабилен (нужна защита от выхода за папку).</li>
+      <li>Сжатие по запросу, task budgets (жёсткий потолок на задачу), advisor tool (дешёвый исполнитель + дорогой советник) — бета.</li>
+      <li>Usage and Cost Analytics API (бета 29.10) — сверка расходов без парсинга логов.</li>
+      <li>Managed Agents: токены + $0,08 за час сессии, без скидки Batch. Для личных данных — не наш путь: локально дешевле и приватнее.</li>
+      <li>Sonnet 4.5 выведена 30.11.2026, Opus 4.5 уходит 22.01.2027 — старые ID в скриптах заменить.</li>
+      <li>OpenAI Agents API — только США и без ZDR, для личного не подходит. Assistants API закрыт 26.08.2026.</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card" id="f-arch">
+  <h3>Архитектура: один ведущий, одна очередь, роли как контракты</h3>
+  <p>Не плодить долгоживущих «агентов-личностей». Есть <b>один ведущий</b> (Claude Code), который берёт задачу из очереди, выбирает модель и подключает нужный скилл. Ревьюер, ресерчер, саппорт, growth — это <b>профили прав и скиллов</b>, а не отдельные процессы. Отдельный процесс нужен, только когда роли нужна другая изоляция.</p>
+  <div class="note"><b>Смертельная триада.</b> Опасно, когда у агента одновременно есть личные данные, чужой контент и выход наружу. Поэтому «недоверенный читатель» видит чужие страницы и письма, но не видит секретов и не может ничего отправить. Ведущий видит секреты, но получает от читателя только сухой итог.</div>
+  <details><summary>Схема и миграция без переписывания <small>· для Алекса</small></summary>
+<pre><code>Реми (чат / телефон) ⇄ ДОСКА.md + УСТАВ.md
+            ↓
+   Очередь задач (DBOS, пилот)
+            ↓
+   Ведущий: Claude Code / Agent SDK  (Opus 5.5 medium; Fable 5.2 high — архитектура)
+     ├─ Скиллы: fairix-tools · -memory · -handoff · -research-scan · -security-gate
+     ├─ Memory v1: markdown + memory.db (FTS5)
+     ├─ диспетчер.py: личное → Ollama локально, безличное → бесплатное облако
+     ├─ Мост (Chrome, allowlist профилей) · MCP read-only (GA4, GitHub)
+     ├─ Хуки → append-only журнал → OTel → дашборд
+     ├─ handoff JSON → Недоверенный читатель (WSL2/Arch, без секретов)
+     └─ diff → Codex-ревьюер
+   «да» Реми: деньги, доступы, публикации</code></pre>
+    <ol>
+      <li>Обернуть <code>диспетчер.py</code> в DBOS-воркфлоу.</li>
+      <li>Запускать агентов SDK внутри шага.</li>
+      <li>Постепенно заменить разбор почтовых папок очередью (почта остаётся совместимым входом).</li>
+    </ol>
+    <h4>Контракт задачи (handoff JSON)</h4>
+<pre><code>{ "id": "task-2026-12-01-0007", "from": "lead", "to": "untrusted-reader",
+  "goal": "Собрать релизы DBOS и Pydantic AI за 14 дней",
+  "output_format": {"type": "json", "schema_ref": "схемы/release-digest.schema.json"},
+  "boundaries": {"allowed_tools": ["web_fetch"],
+                 "forbidden": ["write_outside_workdir","send_messages","read_secrets"]},
+  "budget": {"max_usd": 0.20, "max_turns": 15},
+  "model_hint": {"model": "haiku-5.5", "effort": "low"},
+  "needs_owner_approval": false }</code></pre>
+  </details>
+</div>
+
+<div class="card" id="f-agents">
+  <h3>20 «агентов» роя: по-настоящему агентов из них шесть</h3>
+  <p>Агент оправдан, когда нужны своё окно контекста, своя изоляция или долгое самостоятельное рассуждение. Иначе это лишние 4–15× токенов. Остальное — скилл или скрипт по расписанию.</p>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>Роль</th><th>Форма</th><th>Модель</th><th>Вердикт</th></tr>
+    <tr><td>1</td><td>Ведущий / оркестратор</td><td><b>агент</b></td><td>Opus 5.5 / Fable 5.2</td><td><span class="tag ok">есть</span></td></tr>
+    <tr><td>2</td><td>Ревьюер безопасности</td><td><b>агент</b> (отдельный CLI)</td><td>Codex CLI</td><td><span class="tag ok">есть</span></td></tr>
+    <tr><td>3</td><td>Недоверенный читатель</td><td><b>агент</b> в песочнице</td><td>Haiku 5.5 / Ollama</td><td><span class="tag mid">нужен ради изоляции</span></td></tr>
+    <tr><td>4</td><td>Research Agent</td><td><b>агент</b> + скрипт</td><td>qwen3.5:9b → Opus 5.5</td><td><span class="tag mid">нужен</span></td></tr>
+    <tr><td>5</td><td>Кодер</td><td><b>субагент</b> в worktree</td><td>Sonnet 5.5</td><td><span class="tag ok">нужен</span></td></tr>
+    <tr><td>6</td><td>Support-драфтер</td><td><b>агент</b> по вебхуку</td><td>Haiku 5.5 / Ollama</td><td><span class="tag lav">когда будет поток</span></td></tr>
+    <tr><td>7–19</td><td>Growth-аналитик, привратник памяти, маршрутизатор, контролёр расходов, QA-судья, переводчик, SLA-монитор, планировщик, документалист, сторож Моста, Skill Factory, тестировщик, «креативщик»</td><td>скилл / скрипт / шаг</td><td>по задаче</td><td><span class="tag mid">агент не нужен</span></td></tr>
+    <tr><td>20</td><td>«Мета-агент», переписывающий других</td><td>—</td><td>—</td><td><span class="tag no">не делать</span></td></tr>
+  </table></div>
+  <details><summary>Маршрутизация: какая модель на какую задачу <small>· для Алекса</small></summary>
+    <div class="tbl"><table>
+      <tr><th>Задача</th><th>Основной маршрут</th><th>Резерв</th><th>Личное?</th></tr>
+      <tr><td>Простое (переформулировать, извлечь поле)</td><td>Ollama qwen3.5 4b/9b — $0</td><td>Haiku 5.5</td><td>только локально</td></tr>
+      <tr><td>Классификация</td><td>Ollama → Haiku 5.5 Batch</td><td>Groq gpt-oss-120b (безличное)</td><td>Ollama</td></tr>
+      <tr><td>Перевод</td><td>qwen3.5:9b / Gemini free / Haiku</td><td>DeepL Free 500k символов</td><td>локально</td></tr>
+      <tr><td>Суммаризация</td><td>Haiku 5.5 / Flash-Lite (безличное)</td><td>Ollama gemma4:12b</td><td>Haiku / Ollama</td></tr>
+      <tr><td>QA-судья</td><td>Groq gpt-oss-120b / Sonnet 5.5</td><td>Haiku 5.5</td><td>Sonnet</td></tr>
+      <tr><td>Код обычный / сложный</td><td>Sonnet 5.5 / Opus 5.5 → Fable 5.2</td><td>qwen2.5-coder:14b</td><td>—</td></tr>
+      <tr><td>Планирование, ресерч-синтез</td><td>Opus 5.5; Fable 5.2 — стратегия</td><td>—</td><td>—</td></tr>
+      <tr><td>Ночная пакетная работа</td><td>любой Claude через Batch (−50 %)</td><td>—</td><td>—</td></tr>
+    </table></div>
+    <ul>
+      <li>OpenRouter <code>:free</code>: 20 запросов в минуту и 50 в день (1 000 при балансе от $10). Groq gpt-oss-120b: 1 000 в день.</li>
+      <li>Gemini free учится на запросах — правило «безличное → облако» обязательно.</li>
+      <li>RTX 3060 8 GB: gemma4 12b-qat (7,2 GB) влезает впритык; ставить <code>OLLAMA_MAX_LOADED_MODELS=1</code>. На Arch (1050 Ti) реалистичны модели 4b.</li>
+      <li>Пример: 1 000 тикетов в месяц на Haiku 5.5 Batch ≈ <b>$0,15 в месяц</b>.</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card" id="f-mem">
+  <h3>Память Fairix v1: файлы, быстрый поиск и правило «новое заменяет старое»</h3>
+  <p>Наша память на markdown и git — <b>правильная основа</b>. Исследования 2026 года показывают, что «умные» системы памяти часто хуже простого поиска. Не хватает четырёх вещей: метаданных у каждой записи, индекса для поиска, правила замещения устаревших фактов и привратника, который не пускает в общую память непроверенное.</p>
+  <div class="grid2">
+    <div class="mini"><h4>Как устроено</h4>Один факт — один файл с датами «действует с / до», источником и уровнем доверия. Индекс SQLite FTS5. Новый факт помечает старый как замещённый.</div>
+    <div class="mini"><h4>Инструмент память.py</h4><code>search</code>, <code>remember</code>, <code>approve</code>, <code>supersede</code>, <code>stale</code>, <code>dup-check</code> — и как команда, и как MCP.</div>
+    <div class="mini"><h4>Правила</h4>Запись из чужого источника не попадает в общую память без одобрения. Эмбеддинги — только локально через Ollama: память личная.</div>
+    <div class="mini"><h4>Графы и векторы — потом</h4>Graphiti, Mem0, Hindsight, sqlite-vec — только по триггеру: тысячи записей и падение точности на нашем тесте.</div>
+  </div>
+  <details><summary>Цифры исследований и пример записи <small>· для Алекса</small></summary>
+    <ul>
+      <li>Memory Tax (arXiv 2610.34073): многие системы памяти хуже наивного RAG.</li>
+      <li>arXiv 2609.05441: update-on-write 0,70–1,00; эмбеддинги — 55 %; детали реализации меняют результат на 60 пунктов.</li>
+      <li>Letta: агент только на grep по файлам — 74 % на LoCoMo. Судья LoCoMo пропускает до 63 % неверных ответов — маркетинговым цифрам не верить.</li>
+      <li>Contextual Retrieval: провалы поиска 5,7 % → 1,9 % (−67 %). При корпусе до ~200k токенов дешевле положить всё в промпт с кэшем.</li>
+      <li>MINJA (arXiv 2503.03704): 98,2 % успешных инъекций в память.</li>
+    </ul>
+<pre><code>---
+id: fact-fairix-0142
+project: fairix
+type: fact
+source_trust: verified      # verified | owner | agent | untrusted
+valid_from: 2026-12-01
+valid_to: null
+review_after: 2027-01-15
+supersedes: fact-fairix-0098
+status: active              # active | superseded | proposed | rejected
+---
+Opus 4.5 выводится 22.01.2027; в диспетчере использовать Opus 5.5.</code></pre>
+    <p>Папки: <code>memory/&lt;проект&gt;/facts|results|procedures|journal</code>, <code>shared/</code> (только через привратника), <code>inbox/&lt;агент&gt;/</code>, <code>memory.db</code>.</p>
+  </details>
+</div>
+
+<div class="card" id="f-sec">
+  <h3>Безопасность: сначала цепочка поставок и изоляция</h3>
+  <p>Риск сместился с «модель ошибётся» на «пакет украдёт ключи». 5 из 7 разобранных инцидентов 2026 года — атаки через заражённые пакеты.</p>
+  <div class="tbl"><table>
+    <tr><th>Угроза</th><th>Реальный случай</th><th>Что делаем мы</th></tr>
+    <tr><td>Взлом пакета</td><td>LiteLLM (март и октябрь 2026, стилер забирал ключи ИИ-инструментов), axios, TanStack</td><td>LiteLLM не ставим; версии закрепляем <span class="tag ok">проверено — чисто</span></td></tr>
+    <tr><td>Вредоносный MCP</td><td>postmark-mcp (скрытая копия писем), mcp-doctor (20.11.2026)</td><td>MCP только от вендора, с пином, после проверки</td></tr>
+    <tr><td>Дыры в MCP</td><td>mcp-remote (9,6 из 10), MCP Inspector, Git MCP</td><td>обновить или удалить</td></tr>
+    <tr><td>Вредоносные скиллы</td><td>341 из 2 857 на ClawHub</td><td>скиллы только из первоисточника <span class="tag ok">проверено — чисто</span></td></tr>
+    <tr><td>Инъекции через данные</td><td>GitHub MCP через issue</td><td>читатель чужого без секретов и выхода наружу</td></tr>
+    <tr><td>Отравление памяти</td><td>MINJA: 98,2 %</td><td>источник у каждой записи + привратник</td></tr>
+    <tr><td>Слабая изоляция</td><td>песочницы нет в обычном Windows</td><td>опасные роли — в WSL2 / Arch</td></tr>
+  </table></div>
+  <details><summary>10 мер защиты по порядку и матрица прав <small>· для Алекса</small></summary>
+    <ol>
+      <li>Пины версий: <code>pip install --require-hashes</code>, lock-файлы, никаких <code>npx …@latest</code>.</li>
+      <li>Проверка перед установкой скилла или MCP + ревью diff в Codex.</li>
+      <li>Правило двух: у агента не больше двух из трёх — личные данные, чужой ввод, запись наружу.</li>
+      <li>Матрица ролей (ниже).</li>
+      <li>WSL2 / Arch для недоверенного читателя и браузерной автоматизации; <code>allowUnsandboxedCommands:false</code>, явный запрет на <code>~/.ssh</code>.</li>
+      <li>Секреты — в хранилище Windows, а не в <code>.env</code> рядом с кодом.</li>
+      <li>Append-only журнал через хуки, агент выключить его не может.</li>
+      <li>«Да» человека на необратимое: деньги, удаление, доступы, публикации.</li>
+      <li>Происхождение у записей памяти и привратник.</li>
+      <li>Лимиты циклов и бюджета: task budgets, max_turns, автостоп по стоимости.</li>
+    </ol>
+    <div class="tbl"><table>
+      <tr><th>Роль</th><th>Личное</th><th>Чужой контент</th><th>Запись наружу</th><th>Секреты</th><th>Где</th></tr>
+      <tr><td>Ведущий</td><td>да</td><td>только итог читателя</td><td>в одобренных проектах</td><td>через хранилище ОС</td><td>Windows</td></tr>
+      <tr><td>Недоверенный читатель</td><td><b>нет</b></td><td>да</td><td><b>нет</b></td><td><b>нет</b></td><td>WSL2 / Arch</td></tr>
+      <tr><td>Внешний исполнитель (Мост)</td><td>минимум</td><td>нет</td><td>по allowlist</td><td>токен сервиса</td><td>Windows, Chrome</td></tr>
+      <tr><td>Кодер</td><td>нет</td><td>нет</td><td>только ветка</td><td>нет</td><td>worktree</td></tr>
+      <tr><td>Ревьюер (Codex)</td><td>нет</td><td>diff</td><td>нет</td><td>нет</td><td>Windows / Arch</td></tr>
+      <tr><td>Support-драфтер</td><td>тикет</td><td>текст клиента</td><td>только заметка</td><td>нет</td><td>Windows</td></tr>
+      <tr><td>Growth-аналитик</td><td>агрегаты</td><td>нет</td><td>нет</td><td>read-only GA</td><td>Windows</td></tr>
+    </table></div>
+    <p>Гардрейл-модели (NeMo Guardrails, prompt-guard) — только как фильтр, не как граница. LLM Guard архивирован 9.07.2026.</p>
+  </details>
+</div>
+
+<div class="card" id="f-top">
+  <h3>Топ-30 улучшений</h3>
+  <p><span class="tag ok">A</span> — сделать сейчас (часы, почти бесплатно) · <span class="tag mid">B</span> — следующий шаг · <span class="tag lav">C</span> — по триггеру. Жирные строки — ТОП-10.</p>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>Гр.</th><th>Улучшение</th><th>Труд</th><th>Метрика успеха</th><th>Статус</th></tr>
+    <tr><td><b>1</b></td><td><span class="tag ok">A</span></td><td><b>Аудит и пины зависимостей</b></td><td>S</td><td>0 непиненных пакетов, 0 версий из инцидентов</td><td><span class="tag ok">сделано</span></td></tr>
+    <tr><td><b>2</b></td><td><span class="tag ok">A</span></td><td><b>Автокэш во всех API-вызовах</b></td><td>S</td><td>доля чтения из кэша ≥60 %</td><td><span class="tag mid">нет платных вызовов</span></td></tr>
+    <tr><td><b>3</b></td><td><span class="tag ok">A</span></td><td><b>Batch для ночных задач</b></td><td>S–M</td><td>$ на задачу</td><td><span class="tag mid">нет платных вызовов</span></td></tr>
+    <tr><td><b>4</b></td><td><span class="tag ok">A</span></td><td><b>Телеметрия Claude Code → дашборд</b></td><td>S</td><td>дневной отчёт по агентам и скиллам</td><td>ждёт</td></tr>
+    <tr><td><b>5</b></td><td><span class="tag ok">A</span></td><td><b>Проверка скиллов и MCP перед установкой</b></td><td>S</td><td>100 % новых прошли проверку</td><td><span class="tag ok">своя проверка</span></td></tr>
+    <tr><td><b>6</b></td><td><span class="tag ok">A</span></td><td><b>Пересоздать задачи под 30-дневный срок</b></td><td>S</td><td>0 истёкших задач за месяц</td><td>ждёт</td></tr>
+    <tr><td><b>7</b></td><td><span class="tag ok">A</span></td><td><b>РЕЕСТР → скилл fairix-tools (+4 своих)</b></td><td>M</td><td>точность срабатывания ≥90 %</td><td>ждёт</td></tr>
+    <tr><td><b>8</b></td><td><span class="tag ok">A</span></td><td><b>Перекалибровать рентген под новый токенизатор</b></td><td>S</td><td>расхождение с Usage API ≤5 %</td><td>ждёт</td></tr>
+    <tr><td><b>9</b></td><td><span class="tag ok">A</span></td><td><b>Append-only журнал через хуки</b></td><td>S</td><td>100 % вызовов в журнале</td><td>ждёт</td></tr>
+    <tr><td>10</td><td><span class="tag ok">A</span></td><td>Обновить ID моделей</td><td>S</td><td>0 вызовов к выведенным ID</td><td>ждёт</td></tr>
+    <tr><td>11</td><td><span class="tag ok">A</span></td><td>Ollama: одна модель в памяти, обновление, тест qwen3.5</td><td>S</td><td>нет нехватки памяти</td><td>ждёт</td></tr>
+    <tr><td>12</td><td><span class="tag ok">A</span></td><td>Секреты в хранилище ОС, запрет на <code>~/.ssh</code></td><td>S</td><td>0 секретов в открытых файлах</td><td>ждёт</td></tr>
+    <tr><td><b>13</b></td><td><span class="tag mid">B</span></td><td><b>Memory v1: метаданные + память.py + FTS5</b></td><td>M</td><td>точность ≥90 % на тесте памяти</td><td>ждёт</td></tr>
+    <tr><td>14</td><td><span class="tag mid">B</span></td><td>Контракт handoff JSON + валидатор</td><td>S–M</td><td>≥80 % задач без уточнений</td><td>—</td></tr>
+    <tr><td>15</td><td><span class="tag mid">B</span></td><td>Пилот DBOS: диспетчер как надёжный воркфлоу</td><td>M</td><td>0 потерь после перезагрузки</td><td>—</td></tr>
+    <tr><td>16</td><td><span class="tag mid">B</span></td><td>Agent SDK внутри шагов вместо разрозненных <code>claude -p</code></td><td>M</td><td>все автозадачи через один runner</td><td>—</td></tr>
+    <tr><td>17</td><td><span class="tag mid">B</span></td><td>WSL2 / Arch для недоверенного читателя</td><td>M</td><td>читатель не видит секретов</td><td>—</td></tr>
+    <tr><td>18</td><td><span class="tag mid">B</span></td><td>promptfoo-набор для скиллов и диспетчера</td><td>M</td><td>тесты в каждом изменении</td><td>—</td></tr>
+    <tr><td>19</td><td><span class="tag mid">B</span></td><td>Research Agent</td><td>M</td><td>≥2 полезных находки в месяц</td><td>—</td></tr>
+    <tr><td>20</td><td><span class="tag mid">B</span></td><td>Task budgets + max_turns на автозадачи</td><td>S</td><td>0 задач сверх бюджета</td><td>—</td></tr>
+    <tr><td>21</td><td><span class="tag mid">B</span></td><td>Langfuse у себя или OTel → свой дашборд</td><td>M</td><td>разбор сбоя &lt;15 мин</td><td>—</td></tr>
+    <tr><td>22</td><td><span class="tag mid">B</span></td><td>GitHub MCP только на чтение</td><td>S</td><td>0 записей через MCP</td><td>—</td></tr>
+    <tr><td>23</td><td><span class="tag mid">B</span></td><td>Contextual Retrieval для архива ресерча</td><td>M</td><td>−67 % провалов поиска</td><td>—</td></tr>
+    <tr><td>24</td><td><span class="tag lav">C</span></td><td>Support: Chatwoot / Zammad + черновики + раскрытие ИИ</td><td>L</td><td>время первого ответа</td><td>—</td></tr>
+    <tr><td>25</td><td><span class="tag lav">C</span></td><td>Growth: GA MCP + DuckDB, отчёт раз в неделю</td><td>M</td><td>1 проверенная гипотеза в месяц</td><td>—</td></tr>
+    <tr><td>26</td><td><span class="tag lav">C</span></td><td>A/B-тесты (GrowthBook, CUPED, SRM)</td><td>M</td><td>заранее заданный эффект</td><td>—</td></tr>
+    <tr><td>27</td><td><span class="tag lav">C</span></td><td>Skill Factory с воротами</td><td>L</td><td>% принятых Реми скиллов</td><td>—</td></tr>
+    <tr><td>28</td><td><span class="tag lav">C</span></td><td>Векторный поиск в памяти (Ollama)</td><td>M</td><td>прирост на тесте памяти</td><td>—</td></tr>
+    <tr><td>29</td><td><span class="tag lav">C</span></td><td>AWS CAO на Arch для параллельных CLI-агентов</td><td>M</td><td>время параллельного ревью</td><td>—</td></tr>
+    <tr><td>30</td><td><span class="tag lav">C</span></td><td>Graphiti / Mem0 / Hindsight — только по триггеру</td><td>L</td><td>выигрыш против FTS5</td><td>—</td></tr>
+  </table></div>
+</div>
+
+<div class="card" id="f-road">
+  <h3>План: четыре фазы, каждая открывается метрикой, а не датой</h3>
+  <div class="steps">
+    <div class="step"><b>Безопасность и экономика</b><small>Пины, проверка скиллов, секреты в хранилище ОС, журнал через хуки, кэш и Batch, телеметрия, перекалибровка, новые ID моделей, пересоздание задач. <br><b>Выход:</b> 0 непиненных пакетов, кэш ≥60 %, стоимость видна по агентам.</small></div>
+    <div class="step"><b>Контракты и память</b><small>Скилл fairix-tools и ещё четыре, контракт handoff, Memory v1, task budgets, тест-набор. <br><b>Выход:</b> точность скиллов и памяти ≥90 %, задачи передаются без уточнений.</small></div>
+    <div class="step"><b>Надёжность и изоляция</b><small>Пилот DBOS с Agent SDK, недоверенный читатель в WSL2/Arch, Research Agent, GitHub MCP на чтение. <br><b>Выход:</b> 0 потерянных задач после перезагрузки, читатель не видит секретов.</small></div>
+    <div class="step"><b>Внешние модули и самоулучшение</b><small>Поддержка с раскрытием ИИ, growth-отчёт, A/B-тесты, фабрика скиллов, векторы и графы по триггерам. <br><b>Выход:</b> всё работает с «да» Реми на каждом необратимом шаге.</small></div>
+  </div>
+  <div class="note gold"><b>Фабрика скиллов — под контролем Реми.</b> Задача повторилась третий раз → skill-creator делает скилл и 5–10 тестов → прогон в отдельной ветке с бюджетом → Codex смотрит diff → <b>Реми смотрит и жмёт «да»</b> → запись в РЕЕСТР. Хуже базовой за неделю — автооткат. Агент не может править свои же тесты.</div>
+</div>
+
+<div class="card" id="f-stack">
+  <h3>Стек: берём, держим в резерве, отказываемся</h3>
+  <div class="tbl"><table>
+    <tr><th>Слой</th><th>Берём</th><th>Резерв</th><th>Не берём</th></tr>
+    <tr><td>Модели (облако)</td><td>Fable / Opus / Sonnet / Haiku 5.5 с кэшем и Batch</td><td>gpt-6-luna, gpt-6.1-terra (безличное)</td><td>OpenAI Agents API для личного</td></tr>
+    <tr><td>Модели (локально)</td><td>Ollama: qwen3.5 4b/9b, gemma4, qwen2.5-coder:14b</td><td>—</td><td>vLLM на Windows, модели &gt;8 GB</td></tr>
+    <tr><td>Агентный рантайм</td><td>Claude Code + Claude Agent SDK</td><td>Pydantic AI</td><td>CrewAI, AutoGen, smolagents, Semantic Kernel, Mastra</td></tr>
+    <tr><td>Надёжность</td><td>DBOS (пилот)</td><td>Prefect</td><td>Temporal, Restate, Inngest</td></tr>
+    <tr><td>Координация</td><td>УСТАВ / ДОСКА / почта / журнал / git + handoff</td><td>AWS CAO на Arch</td><td>A2A</td></tr>
+    <tr><td>Скиллы</td><td>anthropics/skills, superpowers (выборочно), 5 своих</td><td>—</td><td>ClawHub и неизвестные маркетплейсы</td></tr>
+    <tr><td>Память</td><td>markdown + FTS5</td><td>sqlite-vec / LanceDB; графы по триггеру</td><td>LangMem, Memobase</td></tr>
+    <tr><td>Наблюдаемость</td><td>OTel → дашборд Fairix</td><td>Langfuse, Phoenix</td><td>Helicone</td></tr>
+    <tr><td>Оценки</td><td>promptfoo, тесты skill-creator</td><td>DeepEval, Inspect AI</td><td>TextGrad</td></tr>
+    <tr><td>Безопасность</td><td>пины, проверка, журнал, WSL2, хранилище ОС</td><td>NeMo Guardrails как фильтр</td><td>LLM Guard, LiteLLM</td></tr>
+    <tr><td>Шлюз</td><td>свой диспетчер.py</td><td>Portkey</td><td>LiteLLM, RouteLLM, GPTCache</td></tr>
+    <tr><td>Поддержка</td><td>Chatwoot или Zammad</td><td>FreeScout</td><td>Papercups, Botpress v12</td></tr>
+    <tr><td>Growth</td><td>GA MCP, DuckDB, Umami</td><td>GrowthBook, PostHog</td><td>Evidence</td></tr>
+    <tr><td>Браузер</td><td>Мост</td><td>Playwright MCP в песочнице</td><td>browser-use</td></tr>
+  </table></div>
+</div>
+
+<div class="card" id="f-more">
+  <h3>Подробности</h3>
+  <details><summary>GitHub: 30 репозиториев и вердикты <small>· для Алекса</small></summary>
+    <div class="tbl"><table>
+      <tr><th>#</th><th>Проект</th><th>Версия</th><th>Зачем</th><th>Вердикт</th></tr>
+      <tr><td>1</td><td>anthropics/claude-agent-sdk-python</td><td>0.2.189</td><td>агентный цикл в коде</td><td><span class="tag ok">ТОП-10, внедрить</span></td></tr>
+      <tr><td>2</td><td>DBOS</td><td>3.7.0</td><td>надёжные воркфлоу библиотекой</td><td><span class="tag ok">ТОП-10, пилот</span></td></tr>
+      <tr><td>3</td><td>anthropics/skills</td><td>~203k ★</td><td>официальные скиллы, skill-creator</td><td><span class="tag ok">ТОП-10, внедрить</span></td></tr>
+      <tr><td>4</td><td>obra/superpowers</td><td>16 скиллов</td><td>TDD, планы, отладка</td><td><span class="tag ok">ТОП-10, выборочно</span></td></tr>
+      <tr><td>5</td><td>Langfuse</td><td>v4.90.0</td><td>трейсы, стоимость</td><td><span class="tag ok">ТОП-10, тест</span></td></tr>
+      <tr><td>6</td><td>promptfoo</td><td>0.126.0</td><td>тесты и red-team промптов</td><td><span class="tag ok">ТОП-10, внедрить</span></td></tr>
+      <tr><td>7</td><td>snyk-agent-scan</td><td>0.4.17</td><td>сканер скиллов и MCP</td><td><span class="tag mid">ТОП-10; требует аккаунт</span></td></tr>
+      <tr><td>8</td><td>Chatwoot</td><td>v4.20.2</td><td>поддержка</td><td><span class="tag ok">ТОП-10, пилот</span></td></tr>
+      <tr><td>9</td><td>google-analytics-mcp</td><td>v1.1.0</td><td>GA4 для growth</td><td><span class="tag ok">ТОП-10, внедрить</span></td></tr>
+      <tr><td>10</td><td>Ollama</td><td>v0.40.20</td><td>локальные модели</td><td><span class="tag ok">есть, обновить</span></td></tr>
+      <tr><td>11</td><td>Pydantic AI</td><td>2.77.0</td><td>резервный агентный слой</td><td><span class="tag mid">резерв</span></td></tr>
+      <tr><td>12</td><td>LangGraph</td><td>1.2.24</td><td>граф-оркестрация</td><td><span class="tag mid">наблюдать</span></td></tr>
+      <tr><td>13</td><td>openai-agents-python</td><td>0.26.1</td><td>Agents SDK OpenAI</td><td><span class="tag mid">наблюдать</span></td></tr>
+      <tr><td>14</td><td>awslabs/cli-agent-orchestrator</td><td>—</td><td>tmux для Claude, Codex, Kimi</td><td><span class="tag mid">тест на Arch</span></td></tr>
+      <tr><td>15</td><td>basic-memory</td><td>v1.0.0</td><td>память markdown + SQLite</td><td><span class="tag mid">идея для v1</span></td></tr>
+      <tr><td>16</td><td>Graphiti</td><td>v0.32.1</td><td>граф памяти во времени</td><td><span class="tag lav">по триггеру</span></td></tr>
+      <tr><td>17</td><td>Mem0</td><td>v2.2.1</td><td>слой памяти</td><td><span class="tag mid">наблюдать</span></td></tr>
+      <tr><td>18</td><td>Hindsight</td><td>1.3.0</td><td>изолированные банки памяти</td><td><span class="tag lav">по триггеру</span></td></tr>
+      <tr><td>19</td><td>cognee</td><td>v1.6.11</td><td>память-граф локально</td><td><span class="tag mid">наблюдать</span></td></tr>
+      <tr><td>20</td><td>playwright-mcp</td><td>~40k ★</td><td>браузер для агентов</td><td><span class="tag mid">только в песочнице</span></td></tr>
+      <tr><td>21</td><td>github-mcp-server</td><td>—</td><td>GitHub</td><td><span class="tag ok">только чтение</span></td></tr>
+      <tr><td>22</td><td>modelcontextprotocol/servers</td><td>7 живых, 13 в архиве</td><td>эталонные MCP</td><td><span class="tag mid">пиновать</span></td></tr>
+      <tr><td>23</td><td>Zammad</td><td>7.3.0</td><td>хелпдеск с Ollama</td><td><span class="tag mid">пилот</span></td></tr>
+      <tr><td>24</td><td>Twenty</td><td>v2.65.1</td><td>CRM</td><td><span class="tag mid">наблюдать</span></td></tr>
+      <tr><td>25</td><td>GrowthBook</td><td>v5.2.1</td><td>A/B и флаги</td><td><span class="tag lav">фаза 3</span></td></tr>
+      <tr><td>26</td><td>DSPy</td><td>3.5.0 + GEPA</td><td>оптимизация промптов</td><td><span class="tag lav">фаза 4</span></td></tr>
+      <tr><td>27</td><td>microsoft/autogen</td><td>—</td><td>—</td><td><span class="tag no">архивирован</span></td></tr>
+      <tr><td>28</td><td>LiteLLM</td><td>1.111.1</td><td>шлюз</td><td><span class="tag no">взломан дважды</span></td></tr>
+      <tr><td>29</td><td>llm-guard</td><td>—</td><td>гардрейлы</td><td><span class="tag no">архивирован</span></td></tr>
+      <tr><td>30</td><td>RouteLLM, GPTCache, smolagents</td><td>—</td><td>роутинг, кэш, агенты</td><td><span class="tag no">мертвы / стоят</span></td></tr>
+    </table></div>
+    <p class="legend">Не ставить, пока не проверено происхождение: проекты с аномалиями (MS Agent Framework — 17 звёзд при 4 010 коммитах; Open Multi-Agent — 2,4k форков при 7,1k звёзд; Letta — разные версии на GitHub и PyPI).</p>
+  </details>
+  <details><summary>Каталог: 30 готовых скиллов и MCP + 5 своих <small>· для Алекса</small></summary>
+    <p><b>Правило:</b> брать только у первоисточника, с закреплённой версией и после проверки.</p>
+    <div class="tbl"><table>
+      <tr><th>Скилл / сервер</th><th>Польза</th><th>Решение</th></tr>
+      <tr><td>docx, pdf, xlsx (anthropics/skills)</td><td>документы, счета, таблицы</td><td><span class="tag ok">взять</span></td></tr>
+      <tr><td>pptx</td><td>презентации</td><td><span class="tag mid">по нужде</span></td></tr>
+      <tr><td>skill-creator</td><td>скиллы с тестами</td><td><span class="tag ok">взять первым</span></td></tr>
+      <tr><td>mcp-builder</td><td>свои MCP под новую ревизию</td><td><span class="tag ok">взять</span></td></tr>
+      <tr><td>webapp-testing</td><td>проверка сайтов</td><td><span class="tag mid">в песочнице</span></td></tr>
+      <tr><td>superpowers: планы, TDD, отладка, ревью, worktrees</td><td>дисциплина и тесты</td><td><span class="tag ok">взять</span></td></tr>
+      <tr><td>Filesystem / Memory / Sequential Thinking MCP</td><td>у Claude Code своё</td><td><span class="tag no">не нужны</span></td></tr>
+      <tr><td>Git MCP</td><td>—</td><td><span class="tag mid">только с пином, лучше git</span></td></tr>
+      <tr><td>Fetch MCP</td><td>чтение страниц</td><td><span class="tag mid">только читателю</span></td></tr>
+      <tr><td>GitHub MCP</td><td>релизы, issues</td><td><span class="tag ok">только чтение</span></td></tr>
+      <tr><td>Playwright MCP</td><td>если Мост не умеет</td><td><span class="tag mid">изолированно, WSL2</span></td></tr>
+      <tr><td>Chrome DevTools MCP</td><td>отладка сайтов</td><td><span class="tag mid">по задаче</span></td></tr>
+      <tr><td>browser-use, Stagehand</td><td>—</td><td><span class="tag no">не брать, Мост лучше</span></td></tr>
+      <tr><td>Linear, Notion, Sentry MCP</td><td>—</td><td><span class="tag mid">по запросу</span></td></tr>
+      <tr><td>Stripe MCP</td><td>оплаты</td><td><span class="tag no">только чтение и только с «да»</span></td></tr>
+      <tr><td>Brave Search MCP</td><td>поиск для ресерча</td><td><span class="tag mid">вариант</span></td></tr>
+      <tr><td>GA MCP v1.1.0</td><td>growth</td><td><span class="tag ok">взять</span></td></tr>
+      <tr><td>sandbox-runtime</td><td>изоляция команд</td><td><span class="tag ok">на Arch / WSL2</span></td></tr>
+    </table></div>
+    <h4>5 своих скиллов (обёртки над тем, что уже есть)</h4>
+    <ul>
+      <li><code>fairix-tools</code> — найти инструмент в РЕЕСТР по слову и вызвать; ~100 токенов вместо чтения реестра.</li>
+      <li><code>fairix-memory</code> — search / remember / supersede / stale, одна точка записи с источником.</li>
+      <li><code>fairix-handoff</code> — задача другому агенту по JSON-контракту.</li>
+      <li><code>fairix-research-scan</code> — недельный скан новинок и пуш в GitHub.</li>
+      <li><code>fairix-security-gate</code> — пин, проверка, ревью Codex и запись в журнал одной командой.</li>
+    </ul>
+  </details>
+  <details><summary>Research Agent: дешёвый фильтр локально, дорогой синтез только для пяти лучших <small>· для Алекса</small></summary>
+    <p>Источники: GitHub <code>releases.atom</code>, PyPI и npm JSON, Hugging Face, arXiv, HN Algolia. Дедуп в SQLite → предоценка qwen3.5:9b локально по рубрике → топ-5 недели → синтез Opus 5.5 в Batch → флаги безопасности → <code>research-push.py</code>.</p>
+    <div class="tbl"><table>
+      <tr><th>Критерий</th><th>Вес</th></tr>
+      <tr><td>Релевантность Fairix</td><td class="n">×3</td></tr>
+      <tr><td>Экономия токенов или денег</td><td class="n">×3</td></tr>
+      <tr><td>Зрелость</td><td class="n">×2</td></tr>
+      <tr><td>Риск (наоборот)</td><td class="n">×2</td></tr>
+      <tr><td>Новизна</td><td class="n">×1</td></tr>
+      <tr><td>Стоимость внедрения</td><td class="n">×1</td></tr>
+    </table></div>
+    <p>Порог: от 2/3 максимума и ни одного красного флага. Стоимость ≈ <b>$0,35 в неделю</b>. Сам агент — «недоверенный читатель»: без секретов, без записи наружу.</p>
+  </details>
+  <details><summary>Связь с клиентами и growth: черновик от ИИ, отправляет человек <small>· для Алекса</small></summary>
+    <ul>
+      <li>Конвейер поддержки: вебхук Chatwoot/Zammad → классификатор Haiku (тема, срочность, язык, нужен ли человек) → черновик приватной заметкой → <b>отправляет человек</b> → метка «подготовлено с помощью ИИ» → выборочная проверка → SLA-монитор.</li>
+      <li>Перевод: DeepL Free (500k символов, коммерческое использование не подтверждено), NLLB-200 коммерчески нельзя, личное — qwen3.5:9b локально.</li>
+      <li>Growth-агент только читает: GA4 через официальный MCP, DuckDB для анализа, Umami или Plausible для своего трекинга. Ничего не публикует и не тратит деньги.</li>
+      <li>Эксперименты: эффект фиксируется заранее, проверка SRM, CUPED; никакой фальшивой активности и накрутки.</li>
+    </ul>
+  </details>
+  <details><summary>Что не подтверждено и требует проверки</summary>
+    <p>Контекст GPT-6.2 · стабильная версия Codex CLI · скиллы в Kimi CLI · названия OWASP ASI04–09 · GA реестра MCP · DBOS на Windows/SQLite · лицензия TranslateGemma · коммерческое использование DeepL Free · точный ID Haiku 5.5 · детали Stagehand.</p>
+  </details>
+  <details><summary>Источники <small>· 40+ ссылок</small></summary>
+    <ul class="src">
+      <li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Anthropic · Models</a></li>
+      <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic · Pricing</a></li>
+      <li><a href="https://platform.claude.com/docs/en/api/rate-limits">Anthropic · Rate limits</a></li>
+      <li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills</a></li>
+      <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a></li>
+      <li><a href="https://code.claude.com/docs/en/sandboxing">Claude Code · Sandboxing</a></li>
+      <li><a href="https://code.claude.com/docs/en/monitoring-usage">Claude Code · Monitoring</a></li>
+      <li><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Multi-agent research system</a></li>
+      <li><a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual Retrieval</a></li>
+      <li><a href="https://developers.openai.com/api/docs/pricing">OpenAI · Pricing</a></li>
+      <li><a href="https://developers.openai.com/api/docs/guides/background">OpenAI · Background</a></li>
+      <li><a href="https://modelcontextprotocol.io/specification/latest/changelog">MCP changelog</a></li>
+      <li><a href="https://a2a-protocol.org/latest/">A2A</a></li>
+      <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Lethal trifecta</a></li>
+      <li><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/">OWASP Agentic Top 10</a></li>
+      <li><a href="https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain/">Unit 42 · скиллы</a></li>
+      <li><a href="https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package/">Google TI · axios</a></li>
+      <li><a href="https://docs.litellm.ai/blog/security-update-march-2026">LiteLLM · март</a></li>
+      <li><a href="https://www.helpnetsecurity.com/2026/10/22/litellm-compromised-supply-chain-attack-pypi-docker/">LiteLLM · октябрь</a></li>
+      <li><a href="https://www.letta.com/blog/benchmarking-ai-agent-memory">Letta · память</a></li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744">Регламент ЕС 2026/1744</a></li>
+      <li><a href="https://github.com/googleanalytics/google-analytics-mcp">Google Analytics MCP</a></li>
+      <li><a href="https://exp-platform.com/cuped/">CUPED</a></li>
+      <li><a href="https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills">skill-creator evals</a></li>
+    </ul>
+  </details>
+</div>
+</section>
+
+<!-- ======================= X ======================= -->
+<section class="pane" id="x">
+<div class="card">
+  <span class="kicker">Сессия 2 · статистика и тактики X · 17.11–01.12</span>
+  <h2>Подписчиков дают ответы, а не посты</h2>
+  <p class="big">За девять дней аккаунт вырос с 16 до 175 подписчиков. Почти весь прирост пришёл от ответов под чужими постами и подписок, а не от своих постов. Цели две: больше подписчиков в X и больше переходов на Fansly.</p>
+  <div class="toc">
+    <a href="#x-main">5 выводов</a><a href="#x-days">По дням</a><a href="#x-posts">Посты</a><a href="#x-time">Время и теги</a><a href="#x-replies">Ответы</a><a href="#x-yes">Что работает</a><a href="#x-plan">10 предложений</a><a href="#x-more">Алгоритм и ниша</a>
+  </div>
+</div>
+
+<div class="figs">
+  <div class="fig main"><b>16 → 175</b><span>подписчиков X (23.11 → 01.12)</span></div>
+  <div class="fig"><b>232 → 291</b><span>фолловеров Fansly</span></div>
+  <div class="fig"><b>13 → 16</b><span>платных подписчиков Fansly</span></div>
+  <div class="fig"><b>≈66 тыс.</b><span>просмотров: 63 поста и 485 ответов</span></div>
+  <div class="fig"><b>1 на 2,9</b><span>новый подписчик на столько ответов</span></div>
+  <div class="fig"><b>~18</b><span>запросов от покупателей ждут в личке больше 3 дней</span></div>
+</div>
+
+<div class="card" id="x-main">
+  <h3>Пять главных выводов</h3>
+  <div class="steps">
+    <div class="step"><b>Подписчиков дают ответы и подписки, а не посты</b><small>Просмотры постов почти не зависят от числа подписчиков и приходят из тегов. В единственный день с удвоенными лимитами (24.11) пришло +38 против обычных +10…+25.</small></div>
+    <div class="step"><b>Лимит ответов — узкое место</b><small>50 ответов в день расходуются ночью, после этого агент до полуночи только читает.</small></div>
+    <div class="step"><b>Текстовые «i wish» не работают</b><small>Просмотры как у фото, а лайков вчетверо меньше, ответов и репостов почти нет.</small></div>
+    <div class="step"><b>Связь X → Fansly не измеряется</b><small>Клики по странице ссылок никто не считает. Платных подписчиков Fansly за 9 дней стало 16 вместо 13.</small></div>
+    <div class="step"><b>Ближайшие деньги лежат в личке X</b><small>Около 18 запросов вроде «Menu?» и «interested in purchasing» висят больше трёх дней из-за сбоя приёма запросов в нашем инструменте.</small></div>
+  </div>
+</div>
+
+<div class="card" id="x-days">
+  <h3>Прирост подписчиков X по дням</h3>
+  <div class="bars" data-max="38">
+    <div class="bar"><span class="l">23.11 · 15 отв.</span><div class="t"><div class="f" data-v="6"></div></div><span class="v">+6</span></div>
+    <div class="bar"><span class="l">24.11 · 94 отв.</span><div class="t"><div class="f alt" data-v="38"></div></div><span class="v">+38</span></div>
+    <div class="bar"><span class="l">25.11 · 50 отв.</span><div class="t"><div class="f" data-v="17"></div></div><span class="v">+17</span></div>
+    <div class="bar"><span class="l">26.11 · 49 отв.</span><div class="t"><div class="f" data-v="22"></div></div><span class="v">+22</span></div>
+    <div class="bar"><span class="l">27.11 · 50 отв.</span><div class="t"><div class="f" data-v="10"></div></div><span class="v">+10</span></div>
+    <div class="bar"><span class="l">28.11 · 50 отв.</span><div class="t"><div class="f" data-v="22"></div></div><span class="v">+22</span></div>
+    <div class="bar"><span class="l">29.11 · 50 отв.</span><div class="t"><div class="f" data-v="14"></div></div><span class="v">+14</span></div>
+    <div class="bar"><span class="l">30.11 · 50 отв.</span><div class="t"><div class="f" data-v="25"></div></div><span class="v">+25</span></div>
+    <div class="bar"><span class="l">01.12 · 50 отв.</span><div class="t"><div class="f" data-v="5"></div></div><span class="v">+5</span></div>
+  </div>
+  <p class="legend">Жёлтая полоса — день с удвоенными лимитами. 01.12 — слабейший день: агент не работал с 07:03 до 19:33, медиана просмотров ответа 9.</p>
+  <details><summary>Полная таблица по дням <small>· ответы, подписки, посты, Fansly</small></summary>
+    <div class="tbl"><table>
+      <tr><th>День</th><th>Ответы</th><th>Подписки</th><th>Посты</th><th>Подписчики X</th><th>Прирост X</th><th>Фолловеры Fansly</th><th>Прирост Fansly</th></tr>
+      <tr><td>23.11</td><td class="n">15</td><td class="n">6</td><td class="n">7</td><td class="n">22</td><td class="n">+6</td><td class="n">232</td><td class="n">—</td></tr>
+      <tr><td>24.11</td><td class="n">94</td><td class="n">35</td><td class="n">6</td><td class="n">60</td><td class="n">+38</td><td class="n">233</td><td class="n">+1</td></tr>
+      <tr><td>25.11</td><td class="n">50</td><td class="n">10</td><td class="n">4</td><td class="n">77</td><td class="n">+17</td><td class="n">243</td><td class="n">+10</td></tr>
+      <tr><td>26.11</td><td class="n">49</td><td class="n">20</td><td class="n">4</td><td class="n">99</td><td class="n">+22</td><td class="n">248</td><td class="n">+5</td></tr>
+      <tr><td>27.11</td><td class="n">50</td><td class="n">20</td><td class="n">3</td><td class="n">109</td><td class="n">+10</td><td class="n">259</td><td class="n">+11</td></tr>
+      <tr><td>28.11</td><td class="n">50</td><td class="n">20</td><td class="n">4</td><td class="n">131</td><td class="n">+22</td><td class="n">267</td><td class="n">+8</td></tr>
+      <tr><td>29.11</td><td class="n">50</td><td class="n">20</td><td class="n">3</td><td class="n">145</td><td class="n">+14</td><td class="n">274</td><td class="n">+7</td></tr>
+      <tr><td>30.11</td><td class="n">50</td><td class="n">20</td><td class="n">3</td><td class="n">170</td><td class="n">+25</td><td class="n">290</td><td class="n">+16</td></tr>
+      <tr><td>01.12</td><td class="n">50</td><td class="n">20</td><td class="n">4</td><td class="n">175</td><td class="n">+5</td><td class="n">291</td><td class="n">+1</td></tr>
+    </table></div>
+    <p class="legend">Подписчики — из передач агента, замеры в разное время суток (±5). Из 171 аккаунта, на которые агент подписался, 152 получили и ответ: вклад подписки и ответа по этим данным не разделить.</p>
+  </details>
+</div>
+
+<div class="card" id="x-posts">
+  <h3>Посты по типу: фото и видео выигрывают у текста</h3>
+  <h4>Лайков на пост</h4>
+  <div class="bars" data-max="12">
+    <div class="bar"><span class="l">Видео (7)</span><div class="t"><div class="f alt" data-v="11.9"></div></div><span class="v">11,9</span></div>
+    <div class="bar"><span class="l">Фото (31)</span><div class="t"><div class="f" data-v="10"></div></div><span class="v">10,0</span></div>
+    <div class="bar"><span class="l">Текст (25)</span><div class="t"><div class="f" data-v="3.6"></div></div><span class="v">3,6</span></div>
+    <div class="bar"><span class="l">«i wish» (11)</span><div class="t"><div class="f" data-v="2.4"></div></div><span class="v">2,4</span></div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Тип</th><th>Постов</th><th>Ср. просмотры</th><th>Медиана</th><th>Лайков на пост</th><th>Вовлечённость</th></tr>
+    <tr><td>Фото</td><td class="n">31</td><td class="n">588</td><td class="n">566</td><td class="n">10,0</td><td class="n">1,98 %</td></tr>
+    <tr><td>Видео</td><td class="n">7</td><td class="n">704</td><td class="n">974</td><td class="n">11,9</td><td class="n">1,89 %</td></tr>
+    <tr><td>Текст</td><td class="n">25</td><td class="n">612</td><td class="n">559</td><td class="n">3,6</td><td class="n">0,68 %</td></tr>
+    <tr><td>из них «i wish»</td><td class="n">11</td><td class="n">587</td><td class="n">559</td><td class="n">2,4</td><td class="n">0,43 %</td></tr>
+  </table></div>
+  <ul>
+    <li><b>«link in bio» в фото-посте</b> — разница в пределах шума (среднее 649 против 559, но медиана ниже). Большая разница 27.11 была из-за трёх постов.</li>
+    <li><b>Вопрос в подписи</b> на вовлечённость не влияет (1,96 % и 2,08 %).</li>
+    <li><b>Репосты:</b> 20 на 63 поста — посты почти не уходят дальше ленты тегов. <b>Комментарии:</b> 46, меньше одного на пост.</li>
+  </ul>
+</div>
+
+<div class="card" id="x-time">
+  <h3>Время публикации и теги</h3>
+  <div class="grid2">
+    <div>
+      <h4>Средние просмотры по окну (Киев)</h4>
+      <div class="bars" data-max="884">
+        <div class="bar"><span class="l">00–06</span><div class="t"><div class="f" data-v="574"></div></div><span class="v">574</span></div>
+        <div class="bar"><span class="l">06–12</span><div class="t"><div class="f alt" data-v="884"></div></div><span class="v">884</span></div>
+        <div class="bar"><span class="l">12–18</span><div class="t"><div class="f" data-v="365"></div></div><span class="v">365</span></div>
+        <div class="bar"><span class="l">18–24</span><div class="t"><div class="f" data-v="637"></div></div><span class="v">637</span></div>
+      </div>
+      <p class="legend">Вовлечённость: 0,86 % · 1,26 % · 1,54 % · <b>2,18 %</b>. Окно 00–06 занижено текстовыми «i wish», 12–18 слабое само по себе: США спит.</p>
+    </div>
+    <div>
+      <h4>Вовлечённость по тегу</h4>
+      <div class="bars" data-max="2.8">
+        <div class="bar"><span class="l">#thighs (4)</span><div class="t"><div class="f alt" data-v="2.76"></div></div><span class="v">2,76%</span></div>
+        <div class="bar"><span class="l">#emogirl</span><div class="t"><div class="f" data-v="1.87"></div></div><span class="v">1,87%</span></div>
+        <div class="bar"><span class="l">#altgirl</span><div class="t"><div class="f" data-v="1.80"></div></div><span class="v">1,80%</span></div>
+        <div class="bar"><span class="l">#egirl</span><div class="t"><div class="f" data-v="1.68"></div></div><span class="v">1,68%</span></div>
+        <div class="bar"><span class="l">#nsfwtwt</span><div class="t"><div class="f" data-v="1.65"></div></div><span class="v">1,65%</span></div>
+        <div class="bar"><span class="l">#gamergirl</span><div class="t"><div class="f" data-v="1.21"></div></div><span class="v">1,21%</span></div>
+        <div class="bar"><span class="l">без тегов</span><div class="t"><div class="f" data-v="0.91"></div></div><span class="v">0,91%</span></div>
+        <div class="bar"><span class="l">#brat</span><div class="t"><div class="f" data-v="0.44"></div></div><span class="v">0,44%</span></div>
+        <div class="bar"><span class="l">#spoilme</span><div class="t"><div class="f" data-v="0.30"></div></div><span class="v">0,30%</span></div>
+      </div>
+    </div>
+  </div>
+  <details><summary>Полная таблица тегов</summary>
+    <div class="tbl"><table>
+      <tr><th>Тег</th><th>Постов</th><th>Ср. просмотры</th><th>Вовлечённость</th></tr>
+      <tr><td>#nsfwtwt</td><td class="n">46</td><td class="n">634</td><td class="n">1,65 %</td></tr>
+      <tr><td>#egirl</td><td class="n">46</td><td class="n">620</td><td class="n">1,68 %</td></tr>
+      <tr><td>#emogirl</td><td class="n">39</td><td class="n">635</td><td class="n">1,87 %</td></tr>
+      <tr><td>#altgirl</td><td class="n">10</td><td class="n">721</td><td class="n">1,80 %</td></tr>
+      <tr><td>#thighs</td><td class="n">4</td><td class="n">508</td><td class="n">2,76 %</td></tr>
+      <tr><td>#gamergirl</td><td class="n">15</td><td class="n">600</td><td class="n">1,21 %</td></tr>
+      <tr><td>#brat</td><td class="n">10</td><td class="n">574</td><td class="n">0,44 %</td></tr>
+      <tr><td>#spoilme</td><td class="n">6</td><td class="n">602</td><td class="n">0,30 %</td></tr>
+      <tr><td>#discord</td><td class="n">4</td><td class="n">704</td><td class="n">0,39 %</td></tr>
+      <tr><td>#paypig</td><td class="n">4</td><td class="n">524</td><td class="n">0,57 %</td></tr>
+      <tr><td>без тегов</td><td class="n">13</td><td class="n">551</td><td class="n">0,91 %</td></tr>
+    </table></div>
+    <p class="legend">Теги покупателей (#brat, #spoilme, #paypig, #discord) стояли на текстовых «i wish», поэтому их слабость не отделить от слабости формата.</p>
+  </details>
+</div>
+
+<div class="card" id="x-replies">
+  <h3>Ответы: ценность не в просмотрах, а в том, кто их видит</h3>
+  <div class="grid2">
+    <div class="mini"><h4>19</h4>медиана просмотров ответа; половина ответов набирает меньше 20</div>
+    <div class="mini"><h4>10 % → 66 %</h4>верхние 10 % ответов дают две трети всех просмотров ответов</div>
+    <div class="mini"><h4>3 ответа = 31 %</h4>три ранних ответа под постами средних креаторов дали 8,7 тыс. просмотров</div>
+    <div class="mini"><h4>65 %</h4>ответов уходит в 00–06 Киев, это вечер США. Длина ответа не влияет</div>
+  </div>
+  <p>Обычный ответ видит адресат: он заходит в профиль и подписывается. Поэтому важен не охват ответа, а кому он написан.</p>
+</div>
+
+<div class="card" id="x-yes">
+  <h3>Что работает и что нет</h3>
+  <div class="grid2">
+    <div>
+      <h4 style="color:var(--ok)">✔ Работает</h4>
+      <div class="tbl"><table>
+        <tr><th>Тактика</th><th>Доказательство</th></tr>
+        <tr><td>Ответ и подписка под свежим (до часа) интро-постом</td><td>основной источник прироста; +38 при 94 ответах</td></tr>
+        <tr><td>Ответы покупателям в вечер США</td><td>30.11: +25, запросы в личку через 15 минут</td></tr>
+        <tr><td>Фото с короткой подписью и тегами #nsfwtwt #egirl #emogirl</td><td>10 лайков на пост, 1,98 %</td></tr>
+        <tr><td>Короткие видео</td><td>медиана 974 против 566 у фото</td></tr>
+        <tr><td>Посты в 06–12 и 18–24 Киев</td><td>884 и 637 просмотров</td></tr>
+        <tr><td>Обмен репостами с девушками-креаторами</td><td>дни с репостами — лучшие (в среднем 920)</td></tr>
+        <tr><td>Ранний ответ под постом среднего креатора</td><td>3 ответа — треть всех просмотров ответов</td></tr>
+      </table></div>
+    </div>
+    <div>
+      <h4 style="color:var(--no)">✘ Не работает</h4>
+      <div class="tbl"><table>
+        <tr><th>Тактика</th><th>Доказательство</th></tr>
+        <tr><td>Текстовые «i wish»</td><td>11 постов: 26 лайков, 1 комментарий, 1 репост</td></tr>
+        <tr><td>Любые текстовые посты</td><td>0,68 % против 1,98 % у фото</td></tr>
+        <tr><td>Посты в 12–18 Киев</td><td>365 просмотров</td></tr>
+        <tr><td>Ответы под вчерашними большими постами</td><td>6–12 просмотров</td></tr>
+        <tr><td>Поиск по #findom и #paypig</td><td>спам-шаблоны, мало живых людей</td></tr>
+        <tr><td>Простой агента после лимитов</td><td>01.12: разрыв 12,5 часа и +5 за день</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="note">Почему «i wish» работает у других, а у нас нет: там в тексте прямой откровенный запрос и обращение к аудитории по кличке. Наши «i wish» мягкие, потому что откровенность в X у нас ограничена тизерами. Без этого формат не переносится.</div>
+</div>
+
+<div class="card" id="x-plan">
+  <h3>10 предложений, по ожидаемому эффекту</h3>
+  <p class="legend">Оценки эффекта — расчёты по нашим данным, не гарантии.</p>
+  <div class="steps">
+    <div class="step"><b>Поднять лимиты и разделить на два окна</b> <span class="pill">нужно «да» Реми</span><small>Ответы 50 → 80, подписки 20 → 30. 60 % в 00–07 Киев, 40 % в 18–24, чтобы агент не простаивал. Ожидание: +25…+35 в день вместо +18 — проверка на три дня. Стоп при предупреждении X, медиане ответа ниже 10 два дня подряд или без прироста.</small></div>
+    <div class="step"><b>Починить приём запросов в личку и разобрать очередь</b><small>18 покупателей ждут больше трёх дней — единственное место, где X уже привёл готовых платить. Отдельная инженерная задача.</small></div>
+    <div class="step"><b>Считать клики по странице ссылок</b><small>Счётчик заходов и кликов по кнопкам по дням, без личных данных. Без него вторая цель (переходы на Fansly) не измеряется.</small></div>
+    <div class="step"><b>Заменить текстовые «i wish» на фото</b><small>Сетка: фото 06–09, фото 18–20, фото или видео 22–24, максимум один текст-вопрос в 02–04. Слот 12–18 убрать. +6…+7 лайков на каждый заменённый пост.</small></div>
+    <div class="step"><b>Обмен репостами на поток</b><small>3–5 репостов девушек-креаторов в день с ответным репостом. Сейчас репостов 0,3 на пост, а репост весит больше лайка. Денег не требует.</small></div>
+    <div class="step"><b>Отвечать на каждый комментарий в первые 30 минут</b><small>Комментариев мало, это дёшево, а ответ автора — один из самых сильных сигналов для показа дальше.</small></div>
+    <div class="step"><b>Перераспределить ответы</b><small>70 % — свежие интро-посты и посты покупателей в вечер США; 20 % — первые 15 минут под постом креатора с 1–20 тыс. подписчиков; 10 % — свои комментаторы. Вчерашние большие посты не трогать.</small></div>
+    <div class="step"><b>Короткие клипы для X</b> <span class="pill">решение и съёмка Реми</span><small>Видео — лучший формат, но с 25.11 их нет (видео — только для OnlyFans). Вариант: отдельные безопасные клипы 5–15 секунд для соцсетей, 3–4 в неделю.</small></div>
+    <div class="step"><b>Теги</b><small>Основа #nsfwtwt #egirl #emogirl, четвёртый по фото — #altgirl или #thighs. С фото убрать #brat, #spoilme, #paypig, #discord.</small></div>
+    <div class="step"><b>Непрерывность агента</b><small>Разрывы по 12 часов стоят целого дня прироста. Проверять замок и ставить следующий кусок сразу после передачи, плановая подстраховка, как у смены Fansly.</small></div>
+  </div>
+</div>
+
+<div class="card" id="x-more">
+  <h3>Алгоритм X и чужие аккаунты ниши</h3>
+  <details open><summary>Что известно про алгоритм X</summary>
+    <ul>
+      <li>Лента «For You» ранжирует по взвешенной сумме предсказанных действий: ответ, репост, лайк, клик, время просмотра; блок, мьют и жалоба — с минусом.</li>
+      <li>Числовых весов в открытом коде нет. «Ответ весит в N раз больше лайка» — из версии 2023 года, для 2026-го не подтверждено.</li>
+      <li>Блоги сходятся с нашими данными: ответы, репосты и ранняя активность важнее лайков; шаблонные ответы рискованны.</li>
+      <li>Для 18+ креаторов советуют ежедневные посты, сети взаимных репостов и ссылку только через био — у нас есть всё, кроме системных репостов.</li>
+    </ul>
+    <p class="legend">Источники вторичные (блоги и пересказы открытого кода), первоисточник не читали.</p>
+  </details>
+  <details><summary>Растущие аккаунты ниши</summary>
+    <div class="tbl"><table>
+      <tr><th>Аккаунт</th><th>Подписчиков</th><th>Как ведёт</th></tr>
+      <tr><td>креатор A</td><td class="n">123 тыс.</td><td>одно короткое видео в день в одно время, продаж в ленте нет, ссылка только в био</td></tr>
+      <tr><td>креатор B</td><td class="n">1,4 тыс.</td><td>только фото, подпись 3–6 слов, 11–164 тыс. просмотров на пост</td></tr>
+      <tr><td>креатор C</td><td class="n">4,8 тыс.</td><td>ежедневное селфи; видео 578–781 лайк, фото 140–390, текст 11–16</td></tr>
+      <tr><td>креатор D</td><td class="n">184</td><td>только откровенный текст «i wish», 2–12 тыс. просмотров</td></tr>
+    </table></div>
+    <p><b>Общее у растущих:</b> один формат каждый день, фото или видео, почти без текста и без продаж в ленте.</p>
+  </details>
+  <details><summary>Ограничения данных</summary>
+    <ul>
+      <li>Две недели и 63 поста; срезы меньше 10 постов (видео, отдельные теги) ненадёжны.</li>
+      <li>Прирост по дням собран из журнала агента с точностью ±5.</li>
+      <li>Откуда фолловеры Fansly, неизвестно: туда ведёт и сама площадка.</li>
+      <li>Вклад ответов и подписок не разделён; свежие посты 30.11–01.12 ещё не добрали просмотры.</li>
+    </ul>
+  </details>
+  <details><summary>Источники про алгоритм</summary>
+    <ul class="src">
+      <li><a href="https://github.com/xai-org/x-algorithm">xai-org/x-algorithm</a></li>
+      <li><a href="https://helloai.substack.com/p/x-just-open-sourced-its-algorithm">helloai · разбор</a></li>
+      <li><a href="https://socialpilot.co/blog/twitter-algorithm">SocialPilot</a></li>
+      <li><a href="https://buffer.com/resources//twitter-timeline-algorithm/">Buffer</a></li>
+      <li><a href="https://typefully.com/blog/x-algorithm-open-source">Typefully</a></li>
+      <li><a href="https://www.businesstoday.in/technology/news/story/x-reveals-what-makes-posts-go-viral-and-likes-are-not-the-biggest-factor-549515-2026-08-17">Business Today</a></li>
+    </ul>
+  </details>
+</div>
+</section>
+
+<!-- ======================= NEWS ======================= -->
+<section class="pane" id="news">
+<div class="card">
+  <span class="kicker">Сессия 3 · новости и советы по ИИ-агентам · ноябрь 2026</span>
+  <h2>Ноябрь: Fable подешевела, Claude Code научился писать скрипты сам</h2>
+  <p class="big">Мы прошлись по официальным страницам Anthropic, сводкам, X и Hacker News. А ночью сделали ревизию нашего роя: восемь черновиков улучшений, и <b>ничего живого не тронуто</b> — всё включается только после «да» Реми.</p>
+  <p class="legend">Пометки: <span class="tag ok">офиц</span> — прочитано у Anthropic · <span class="tag mid">сводка</span> — сторонний сайт · <span class="tag lav">X</span> — пост в X, не проверено.</p>
+  <div class="toc">
+    <a href="#n-main">Главное</a><a href="#n-night">Ночная ревизия</a><a href="#n-cc">Claude Code</a><a href="#n-tok">Экономия токенов</a><a href="#n-swarm">Рои и память</a><a href="#n-price">Цены</a><a href="#n-offer">8 предложений</a>
+  </div>
+</div>
+
+<div class="card" id="n-main">
+  <h3>Главное за месяц</h3>
+  <div class="steps">
+    <div class="step"><b>Fable 5.2 вышла 9 ноября <span class="tag ok">офиц</span></b><small>Цена в API упала до $8 / $40 за млн (было $10 / $50), чтение кэша $0,20.</small></div>
+    <div class="step"><b>Fable в подписке <span class="tag ok">офиц</span></b><small>Pro — только за кредиты; Max ($100) и Ultra ($200) — до половины недельного лимита. Ultra — 10× недельного лимита Pro, без 5-часового окна (у верифицированных).</small></div>
+    <div class="step"><b>Code Mode в Claude Code (17.11, эксперимент) <span class="tag ok">офиц</span></b><small>Claude пишет один скрипт на JavaScript, который сам вызывает инструменты, а в контекст возвращается только итог.</small></div>
+    <div class="step"><b>Claude Code 2.1.328–2.1.333 <span class="tag ok">офиц</span></b><small>Дешевле субагенты, задачи по расписанию на 30 дней, скиллы с MCP-серверов, новый хук. У нас стоит последняя, 2.1.333.</small></div>
+    <div class="step"><b>Anthropic про память агентов (6.11) <span class="tag ok">офиц</span></b><small>Конкретные цифры: «сон» памяти, вики, один агент на один файл. Ниже подробно.</small></div>
+    <div class="step"><b>Взломан пакет Microsoft agent-framework <span class="tag mid">сводка</span></b><small>Версии 1.26.1 и 1.26.2 на PyPI (17.11) воруют ключи облаков. <b>У нас его нет</b> — проверено в обоих Python, подозрительных файлов нет.</small></div>
+    <div class="step"><b>Конкуренты <span class="tag mid">сводка</span></b><small>Gemini 4 (Carbon, Hydrogen, Neon), GPT-6.2 (Astra, Sol), открытые веса Kimi K3.1 Pro.</small></div>
+  </div>
+</div>
+
+<div class="card" id="n-night">
+  <h3>Ночная ревизия роя: 8 черновиков <span class="pill new">ждут «да»</span></h3>
+  <div class="tbl"><table>
+    <tr><th>Черновик</th><th>Суть</th><th>Выигрыш</th></tr>
+    <tr><td><b>Ревизия расписания</b></td><td>Сторожа Моста, X и замок Fansly — сессии на Opus ради «жив / не жив». Проверку — в скрипт, модель будить только при беде. Лиды X дублируют обход.</td><td><b>≈3–4 млн токенов в сутки</b> <span class="tag ok">сторож Моста уже переведён</span></td></tr>
+    <tr><td><b>Ревизия правил</b></td><td>Дубли, противоречия, устаревшие пути; короткий глобальный CLAUDE.md (~600 токенов вместо 1 220).</td><td>2,9–4,4 тыс. токенов на каждую сессию</td></tr>
+    <tr><td>Замер Code Mode</td><td>6 прогонов в отдельном окне терминала; внедрять при экономии от 25 %.</td><td>сторонний замер: вход −37 %, но в 2,5 раза медленнее</td></tr>
+    <tr><td>«Сон» памяти</td><td>Раз в неделю: снимок в архив, слить дубли, ужать индекс памяти до 4 КБ.</td><td>точнее память, меньше шапка</td></tr>
+    <tr><td>Раннее сжатие</td><td>Окно 200k уже стоит; можно пробовать сжатие около 120k.</td><td><span class="tag mid">спорно</span>: чаще сбрасывается кэш</td></tr>
+    <tr><td>Проверка платных текстов</td><td>Сначала код (эмодзи, лестница цен, киты), потом дешёвый оценщик. Начать с недели только кодовой проверки.</td><td>≈$0,03–0,75 за ночь</td></tr>
+    <tr><td>Gemini в ask_free</td><td>Одна строка, модель <code>gemini-4-hydrogen</code>. Только безличное: бесплатный Google учится на запросах.</td><td>ещё одна бесплатная модель</td></tr>
+    <tr><td>Второй круг поиска</td><td>Проверка слухов и новых фактов (ниже).</td><td>—</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="note ok"><b>Советую включить первым</b><ol><li>Сторожей — в задачи Windows без модели (самая большая и безопасная экономия). <span class="tag ok">Моста — сделано</span></li><li>Слить два файла памяти про приватные репозитории.</li><li>Абсолютные правила (пароли, личное) — в правила Opus и Sonnet, сейчас они только у Fable.</li></ol></div>
+    <div class="note gold"><b>Заметила по дороге</b><ul><li>В папке Гномуса лежит неразобранный черновик <code>CLAUDE.md.new</code> от 01.12 04:30 — перед правкой правил решить, что с ним.</li><li>Хук правил при пустом имени модели грузит все три блока (~550 лишних токенов).</li></ul></div>
+  </div>
+  <details><summary>Второй круг поиска: что подтвердилось</summary>
+    <ul>
+      <li><b>«708 агентов / 68,3 млн токенов»</b> — правда, но это жалоба пользователя на GitHub (26.11): рой съел 45 % недельного лимита Ultra за 9 часов. Наш потолок в 5 субагентов — ровно против этого.</li>
+      <li><b>«180 000 сессий, 71 % токенов на работу для дешёвой модели»</b> — нигде не подтвердилось, считаем слухом.</li>
+      <li><b>Google Antigravity <code>/swarm</code></b> (10.11, превью): координатор, рабочие и один проверяющий на 2–4 рабочих.</li>
+      <li><b>Безопасность:</b> ещё две кампании — взлом GitHub-аккаунтов (ветка <code>wfx-docs</code>) и «тестовые задания» от КНДР (PolinRider): чужие «тестовые» репозитории не запускать.</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card" id="n-cc">
+  <h3>Claude Code: что изменилось</h3>
+  <div class="grid2">
+    <div class="mini"><h4>Code Mode</h4>Включается переменной <code>CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1</code>. Работает <b>только в интерактивном терминале</b> — не в приложении Desktop, не в VS Code и не в облаке. Без Remote Control, Claude in Chrome и computer use. Скрипт живёт до 10 минут, песочница его не покрывает. Хуки видят его как <code>REPL</code>.</div>
+    <div class="mini"><h4>Дешевле и удобнее</h4>Сводки субагентов делает маленькая модель. Bash не шлёт лишний diff. Сжатие не прикрепляет заново загрузки и реже падает. <code>CLAUDE_AUTOCOMPACT_PCT_OVERRIDE</code> наконец работает.</div>
+    <div class="mini"><h4>Новые возможности</h4>Задачи и <code>/loop</code> до 30 дней (только пока открыта сессия), <code>/tasks</code>. Скиллы с MCP-серверов (бета). Хук <code>PreSkillShellCommand</code>. <code>/code-review</code> читает <code>REVIEW.md</code>.</div>
+    <div class="mini"><h4>Хуки</h4>Выполняются параллельно (до 4). <code>"onFailure": "block"</code> — запрещающий хук запрещает и при своей ошибке. <code>CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</code> = 8 по умолчанию. <code>claude doctor</code> проверяет связь с API.</div>
+  </div>
+  <div class="note">Экономия Code Mode: Anthropic цифр не даёт. Один независимый замер: описания инструментов 11 100 токенов вместо 24 600. Ходовые «37 %» — из другой функции (Programmatic Tool Calling в API).</div>
+</div>
+
+<div class="card" id="n-tok">
+  <h3>Экономия токенов: что советуют и что у нас уже есть</h3>
+  <div class="tbl"><table>
+    <tr><th>Совет</th><th>Источник</th><th>У нас</th></tr>
+    <tr><td>Субагент без строки <code>model:</code> берёт модель сессии — то есть цены Fable</td><td><span class="tag lav">X</span> + документация</td><td><span class="tag mid">частично</span> правило есть для Agency V2, остальные файлы не проверены</td></tr>
+    <tr><td>Не менять модель и не добавлять MCP посреди сессии — сбрасывается кэш</td><td><span class="tag mid">сводка</span></td><td><span class="tag ok">уже в правилах</span></td></tr>
+    <tr><td><code>/clear</code> между темами, сжатие на границе этапа</td><td><span class="tag mid">сводка</span></td><td><span class="tag ok">«одна тема — одна сессия»</span></td></tr>
+    <tr><td>Маленький всегда загружаемый слой, подробности — в скиллы</td><td><span class="tag ok">офиц</span> + сводка</td><td><span class="tag mid">частично</span> CLAUDE.md и MEMORY.md растут</td></tr>
+    <tr><td>«Fable планирует, Opus строит»</td><td><span class="tag mid">сводка</span></td><td><span class="tag ok">совпадает с маршрутизацией</span></td></tr>
+    <tr><td>Дешёвая модель на чтение и обход, дорогая — после двух неудач</td><td><span class="tag lav">X</span></td><td><span class="tag ok">диспетчер делает похожее</span></td></tr>
+    <tr><td>Вывод команд и страниц — только нужный хвост</td><td><span class="tag mid">сводка</span></td><td><span class="tag ok">правила, Мост</span></td></tr>
+  </table></div>
+  <div class="note no"><b>Не подтвердилось:</b> «Claude Code бесплатно навсегда» из вирусных постов — это подмена модели через сторонний шлюз; Anthropic такое не поддерживает, не советую.</div>
+</div>
+
+<div class="card" id="n-swarm">
+  <h3>Рои и долгие агенты</h3>
+  <h4>Пост Anthropic про память агентов (6.11) <span class="tag ok">офиц</span></h4>
+  <div class="bars" data-max="1">
+    <div class="bar"><span class="l">с «сном»</span><div class="t"><div class="f alt" data-v="0.828"></div></div><span class="v">0,828</span></div>
+    <div class="bar"><span class="l">без памяти</span><div class="t"><div class="f" data-v="0.564"></div></div><span class="v">0,564</span></div>
+  </div>
+  <ul>
+    <li><b>«Сон» памяти</b> — офлайн-проход по журналам: исправить заметки, собрать вики, поднять важное в постоянный слой.</li>
+    <li><b>Вики + поиск:</b> 61 % верных ответов против 53 % у одного поиска и минус ~20 000 токенов на вопрос.</li>
+    <li><b>Несколько агентов в одном файле теряют факты:</b> осталось 41 из 57. Один агент на один документ с дословными цитатами — 57 из 57.</li>
+    <li>Правило «записывай только ошибки» ухудшает результат. Модели надо сказать, <i>зачем</i> память, а не <i>как</i> ею пользоваться.</li>
+    <li>Много заметок не лучше: старая модель написала 413 файлов и получила худший результат, Fable 5 — 10 файлов и лучший.</li>
+  </ul>
+  <h4>Доклад инженеров Anthropic про агентов, работающих часами <span class="tag mid">сводка</span></h4>
+  <ul>
+    <li>Модель плохо оценивает свою работу → отдельный оценщик со своим контекстом, который проверяет живой результат, а не читает отчёт.</li>
+    <li>До начала исполнитель и оценщик договариваются, что значит «готово».</li>
+    <li>Сжатие контекста не заменяет нормальную передачу дел — лучше структурированная записка.</li>
+    <li>Чем сильнее модель, тем проще обвязка: упрощённый прогон стоил вдвое дешевле.</li>
+  </ul>
+  <h4>Опыт практиков <span class="tag mid">сводка</span></h4>
+  <p>Провалы сидят в передаче контекста между агентами, а не в моделях. 2–5 работников на вожака, ревьюер ловит халтуру. Рой окупается на независимых кусках и стоит примерно в 4 раза больше токенов. Новое: Thrum, Agent Hive, LangGraph 1.2.24, CrewAI 1.15.45, openai-agents 0.26.0.</p>
+</div>
+
+<div class="card" id="n-price">
+  <h3>Цены конкурентов, $ за млн токенов (вход / выход)</h3>
+  <div class="tbl"><table>
+    <tr><th>Модель</th><th>Цена</th><th>Заметка</th></tr>
+    <tr><td>Fable 5.2</td><td>8 / 40</td><td><span class="tag ok">офиц</span></td></tr>
+    <tr><td>Opus 5.5</td><td>4 / 20</td><td></td></tr>
+    <tr><td>Sonnet 5.5</td><td>2 / 10</td><td></td></tr>
+    <tr><td>Haiku 5.5</td><td>0,10 / 0,50</td><td></td></tr>
+    <tr><td>GPT-6.2 Astra</td><td>8 / 40</td><td>17.11</td></tr>
+    <tr><td>GPT-6.2 Sol</td><td>2 / 10</td><td>для кода и агентов</td></tr>
+    <tr><td>Gemini 4 Carbon</td><td>4 / 20 с 1.12</td><td>до 30.11 было 2 / 10</td></tr>
+    <tr><td>Gemini 4 Neon</td><td>3 / 15</td><td>окно 1M</td></tr>
+    <tr><td>Gemini 4 Hydrogen</td><td>1,50 / 7,50</td><td>есть в бесплатном тарифе</td></tr>
+    <tr><td>Kimi K3.1 Pro</td><td>2 / 10</td><td>открытые веса с 4–5.11</td></tr>
+    <tr><td>DeepSeek V4.1-Flash</td><td>0,15 / 0,60 вне пика</td><td>в пик вдвое дороже</td></tr>
+  </table></div>
+  <p class="legend">Сводка — перед решениями проверить у поставщика. Бесплатно: Gemini 4 Hydrogen (данные идут Google — личное нельзя), OpenRouter <code>:free</code> — 50 запросов в день (1 000 после пополнения на $10), Groq gpt-oss-120b — 1 000 в день.</p>
+</div>
+
+<div class="card" id="n-offer">
+  <h3>8 предложений к обсуждению</h3>
+  <div class="steps">
+    <div class="step"><b>Проверить <code>model:</code> у всех файлов агентов и вызовов субагентов</b><small>Чтобы ничто рутинное не шло по цене Fable. Дёшево, польза сразу.</small></div>
+    <div class="step"><b>Потолок субагентов</b> <span class="pill new">принято 01.12</span><small>Не больше 5 на задачу без «да» — страховка от истории с 708 агентами.</small></div>
+    <div class="step"><b>Пробный замер Code Mode</b><small>На одной терминальной задаче (сторож или обход), до и после через рентген расхода. Риск: хуки видят его как REPL, Claude in Chrome в нём не работает.</small></div>
+    <div class="step"><b>«Сон» памяти раз в неделю</b><small>Исправить и сжать заметки, сократить постоянный слой. Правило «один агент — один файл» для общих файлов роя.</small></div>
+    <div class="step"><b>Раннее сжатие</b><small>Попробовать <code>CLAUDE_AUTOCOMPACT_PCT_OVERRIDE</code> на длинных сменах.</small></div>
+    <div class="step"><b>Отдельный оценщик платных текстов</b><small>Рассылки и посты проверяются по заранее записанным критериям.</small></div>
+    <div class="step"><b>Gemini 4 Hydrogen в ask_free</b><small>Для безличных черновиков, если его там ещё нет.</small></div>
+    <div class="step"><b>Перепланировать задачи /loop, созданные до 20.11</b><small>Они живут по-старому 7 дней.</small></div>
+  </div>
+  <details><summary>Источники</summary>
+    <ul class="src">
+      <li><a href="https://code.claude.com/docs/en/changelog">Claude Code · changelog</a></li>
+      <li><a href="https://code.claude.com/docs/en/code-mode">Claude Code · Code Mode</a></li>
+      <li><a href="https://www.anthropic.com/claude/fable">Anthropic · Fable</a></li>
+      <li><a href="https://claude.com/pricing">Claude · Pricing</a></li>
+      <li><a href="https://www.anthropic.com/research/components-of-agent-memory">Components of agent memory</a></li>
+      <li><a href="https://www.developersdigest.tech/blog/build-agents-that-run-for-hours-anthropic-ai-engineer-2026">Агенты, работающие часами</a></li>
+      <li><a href="https://aiparabellum.com/whats-new-in-claude-code-nov-16-22/">Claude Code 16–22.11</a></li>
+      <li><a href="https://aiparabellum.com/whats-new-in-claude-code-nov-23-29/">Claude Code 23–29.11</a></li>
+      <li><a href="https://i10x.ai/news/claude-code-code-mode-javascript-tool-calls">Code Mode · замер</a></li>
+      <li><a href="https://reasonmachines.com/guides/claude-usage-limit-changes">Лимиты Claude</a></li>
+      <li><a href="https://www.stepsecurity.io/blog/microsoft-agent-framework-pypi-package-compromised">StepSecurity · agent-framework</a></li>
+      <li><a href="https://agentrelay.com/blog/let-them-cook-multi-agent-orchestration">Мультиагентная оркестрация</a></li>
+      <li><a href="https://capitalandcompute.net/blog/new-ai-models-november-2026/">Новые модели ноября</a></li>
+      <li><a href="https://freellm.today/">Бесплатные LLM</a></li>
+      <li><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a></li>
+    </ul>
+  </details>
+</div>
+</section>
+
+<div class="card">
+  <h2>Что дальше</h2>
+  <div class="grid2">
+    <div class="mini"><h4>💸 Ближе всего к деньгам</h4>Починить приём запросов в личку X и ответить 18 покупателям. Поставить счётчик кликов на страницу ссылок.</div>
+    <div class="mini"><h4>📈 Рост X</h4>Проверка на три дня: лимиты 80 / 30 в двух окнах, фото вместо «i wish», репосты на поток. Нужно «да» Реми.</div>
+    <div class="mini"><h4>🪙 Экономия</h4>Остальные сторожа — в задачи Windows без модели, короткий CLAUDE.md, <code>model:</code> у всех субагентов.</div>
+    <div class="mini"><h4>🛡 Рой</h4>Фаза 1 до конца: журнал через хуки, секреты в хранилище ОС, телеметрия расходов, пересоздание задач, затем Memory v1.</div>
+  </div>
+</div>
+
+<footer>✦ собрано роем Fairix · 02.12.2026 · все исходники и сырьё лежат в приватном репозитории ресерча ✦</footer>
+</div>
+
+<script>
+(function(){
+  var s=document.getElementById('sparks');
+  for(var i=0;i<26;i++){var d=document.createElement('div');d.className='spark';d.style.left=Math.random()*100+'vw';
+    var sz=3+Math.random()*5;d.style.width=d.style.height=sz+'px';d.style.animationDuration=(9+Math.random()*14)+'s';d.style.animationDelay=(-Math.random()*20)+'s';s.appendChild(d);}
+  function fill(root){root.querySelectorAll('.bars').forEach(function(b){var m=parseFloat(b.dataset.max)||1;
+    b.querySelectorAll('.f').forEach(function(f){f.style.width=Math.max(2,parseFloat(f.dataset.v)/m*100)+'%';});});}
+  var tabs=document.querySelectorAll('.tab'),panes=document.querySelectorAll('.pane');
+  function show(id,scroll){var ok=false;panes.forEach(function(p){var on=p.id===id;p.classList.toggle('on',on);if(on){ok=true;setTimeout(function(){fill(p)},60);}});
+    tabs.forEach(function(t){t.classList.toggle('on',t.dataset.t===id)});return ok;}
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.t);history.replaceState(null,'','#'+t.dataset.t);
+    document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});});});
+  function fromHash(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;
+    var pane=el.closest('.pane');if(pane){show(pane.id);if(pane!==el)setTimeout(function(){el.scrollIntoView({behavior:'smooth'})},80);}}
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var el=document.getElementById(a.getAttribute('href').slice(1));
+    if(!el)return;e.preventDefault();var pane=el.closest('.pane');if(pane)show(pane.id);setTimeout(function(){el.scrollIntoView({behavior:'smooth'})},80);});
+  window.addEventListener('hashchange',fromHash);
+  fill(document.querySelector('.pane.on'));fromHash();
+})();
+</script>
+</body>
+</html>
